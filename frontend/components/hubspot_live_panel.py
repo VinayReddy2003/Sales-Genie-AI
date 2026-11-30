@@ -6,11 +6,24 @@ import streamlit as st
 def render_hubspot_sync():
     st.divider()
     st.subheader('HubSpot OAuth synchronization')
-    st.caption('Local test account only. Import and export are explicit actions; the worker updates the CRM cache automatically, not the original lead database.')
-    BASE = 'http://127.0.0.1:8000'
-    configured = st.session_state.get('m5_base_url', BASE).strip().rstrip('/')
-    if configured not in (BASE, 'http://localhost:8000'):
-        st.info('Set FastAPI base URL to http://127.0.0.1:8000 in the sidebar for local testing.')
+    st.caption(
+        'Supports local and cloud CRM integration. '
+        'HubSpot records synchronize through the selected backend. '
+        'Lead imports and exports remain explicit actions.'
+    )
+    BASE = st.session_state.get(
+        'm5_base_url',
+        'http://127.0.0.1:8000'
+    ).strip().rstrip('/')
+
+    allowed_backends = (
+        'http://127.0.0.1:8000',
+        'http://localhost:8000',
+        'https://salesgenie-team-project.vercel.app'
+    )
+
+    if BASE not in allowed_backends:
+        st.error('Please select an approved SalesGenie backend.')
         return
     key = st.session_state.get('m5_admin_key', '')
     if not key:

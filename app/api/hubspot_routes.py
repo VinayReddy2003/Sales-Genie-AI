@@ -1,3 +1,6 @@
+import time
+from fastapi import BackgroundTasks
+from app.workers.sync_worker import process_one
 import hmac, json
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Query
 from fastapi.responses import HTMLResponse
@@ -32,9 +35,21 @@ def callback(state: str='',code: str='',error: str=''):
     except (ValueError,RuntimeError): raise HTTPException(400,'HubSpot OAuth connection failed; verify app, account and scopes')
     with Session.begin() as db: schedule_scan(db,portal)
     return HTMLResponse('<h2>HubSpot connected</h2><p>Initial import queued. Return to SalesGenie AI.</p>',headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
+def process_queued_jobs(max_jobs=20, max_seconds=20):
+    deadline = time.monotonic() + max_seconds
 
+    for _ in range(max_jobs):
+        if time.monotonic() >= deadline:
+            break
+
+        if not process_one():
+            break
+            
 @router.post('/webhooks',status_code=202)
-async def webhooks(request: Request):
+async def webhooks(
+    request: Request,
+    background_tasks: BackgroundTasks
+):
     ready()
     # Read exact bytes for signature; fixed registered URL avoids proxy Host spoofing.
     if request.url.query: raise HTTPException(400,'Unexpected query string')
@@ -52,18 +67,40 @@ async def webhooks(request: Request):
             if db.get(Connection,portal) is None: continue
             job=job_for_event(event)
             if job: enqueue(db,portal,'pull',job[1],job[0])
+    background_tasks.add_task(process_queued_jobs)
     return {'accepted':True}
 
 class LocalChange(BaseModel):
     properties: dict=Field(min_length=1)
 
-@router.put('/records/{kind}/{local_id}',status_code=202,dependencies=[Depends(admin)])
-def local_write(kind: str,local_id: str,body: LocalChange):
+@router.put('/records/{kind}/{local_id}', status_code=202,
+            dependencies=[Depends(admin)])
+def local_write(
+    kind: str,
+    local_id: str,
+    body: LocalChange,
+    background_tasks: BackgroundTasks
+):
     try:
         with Session.begin() as db:
-            job=queue_local_change(db,settings.allowed_portal,kind,local_id,body.properties)
-    except ValueError as exc: raise HTTPException(400,str(exc))
-    return {'local_id':local_id,'job_id':job,'status':'queued' if job else 'unchanged'}
+            job = queue_local_change(
+                db,
+                settings.allowed_portal,
+                kind,
+                local_id,
+                body.properties
+            )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+    if job:
+        background_tasks.add_task(process_queued_jobs)
+
+    return {
+        'local_id': local_id,
+        'job_id': job,
+        'status': 'queued' if job else 'unchanged'
+    }
 
 @router.get('/records/{kind}',dependencies=[Depends(admin)])
 def records(kind: str,limit: int=Query(100,ge=1,le=500),offset: int=Query(0,ge=0)):
