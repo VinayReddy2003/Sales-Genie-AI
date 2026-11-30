@@ -44,7 +44,7 @@ def process_queued_jobs(max_jobs=20, max_seconds=20):
 
         if not process_one():
             break
-            
+
 @router.post('/webhooks',status_code=202)
 async def webhooks(
     request: Request,
