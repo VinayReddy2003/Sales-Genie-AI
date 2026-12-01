@@ -2,6 +2,9 @@
 from functools import lru_cache
 from pathlib import Path
 import joblib
+import math
+import logging
+import pickle
 from app.config import get_settings
 from app.ml.preprocessing import lead_features
 
@@ -18,10 +21,23 @@ def predict(lead):
         # This is observed status, NOT a forecast.
         return 1.0, 'observed_converted', 'observed-status-v1'
     settings = get_settings()
-    model = load_model(settings.model_path)
-    if model is not None:
-        prob = float(model.predict_proba(lead_features(lead))[:, 1][0])
-        return round(max(0.0, min(prob, 1.0)), 4), 'demo_ml', 'demo-logreg-v1'
+    try:
+        model = load_model(settings.model_path)
+        if model is not None:
+            prob = float(model.predict_proba(lead_features(lead))[:, 1][0])
+
+            if not math.isfinite(prob) or not 0 <= prob <= 1:
+                raise ValueError('Invalid prediction probability')
+
+            return round(prob, 4), 'demo_ml', 'demo-logreg-v1'
+
+    except (OSError, EOFError, pickle.UnpicklingError,
+            ImportError, ValueError, TypeError,
+            AttributeError, IndexError, KeyError) as exc:
+        logging.getLogger(__name__).warning(
+            'ML prediction unavailable; heuristic fallback used: %s',
+            type(exc).__name__
+        )
     # Non-ML fallback explicitly identified; range is a coarse heuristic, not a calibrated probability.
     stage = {'New': 0.05, 'Contacted': 0.13, 'Qualified': 0.28, 'Converted': 0.5}.get(lead.lead_status, 0.05)
     estimate = min(.95, max(.05, .10 + .003 * lead.engagement_score + stage + (.05 if lead.email else 0)))

@@ -1,0 +1,36 @@
+{
+  "dataset": "Synthetic demonstration data",
+  "training_records": 449,
+  "testing_records": 150,
+  "random_seed": 42,
+  "results": [
+    {
+      "model": "Clean Baseline",
+      "accuracy": 0.6466666666666666,
+      "balanced_accuracy": 0.5707070707070707,
+      "precision": 0.4722222222222222,
+      "recall": 0.3333333333333333,
+      "f1": 0.39080459770114945,
+      "roc_auc": 0.6803327391562686,
+      "brier_score": 0.2083307785230785,
+      "true_negatives": 80,
+      "false_positives": 19,
+      "false_negatives": 34,
+      "true_positives": 17
+    },
+    {
+      "model": "Optimized Model",
+      "accuracy": 0.6066666666666667,
+      "balanced_accuracy": 0.6021984551396315,
+      "precision": 0.4411764705882353,
+      "recall": 0.5882352941176471,
+      "f1": 0.5042016806722689,
+      "roc_auc": 0.6500297088532383,
+      "brier_score": 0.23432077755582317,
+      "true_negatives": 61,
+      "false_positives": 38,
+      "false_negatives": 21,
+      "true_positives": 30
+    }
+  ]
+}

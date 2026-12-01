@@ -1,0 +1,4 @@
+Model,Best_Parameters,accuracy,balanced_accuracy,f1,roc_auc
+Logistic Regression,"{'model__C': 0.01, 'model__class_weight': 'balanced'}",69.5,69.67,61.05,74.32
+Random Forest,"{'model__class_weight': 'balanced', 'model__max_depth': 3, 'model__min_samples_leaf': 5}",69.06,68.56,59.67,74.81
+Gradient Boosting,"{'model__learning_rate': 0.05, 'model__max_depth': 3, 'model__n_estimators': 100}",72.39,66.42,53.92,73.36

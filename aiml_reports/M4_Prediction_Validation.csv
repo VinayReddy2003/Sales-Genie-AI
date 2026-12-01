@@ -1,0 +1,8 @@
+Scenario,Conversion_Probability,Status
+High engagement,0.7091398461016707,Passed
+Low engagement,0.27607163680083613,Passed
+Medium engagement,0.5066509034338023,Passed
+Unknown industry,0.35204578412129844,Passed
+Minimum engagement,0.24256530505522872,Passed
+Maximum engagement,0.7202875213202954,Passed
+Missing values,0.42001959965176555,Passed
