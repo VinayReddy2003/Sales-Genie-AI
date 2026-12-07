@@ -14,7 +14,15 @@ class ApiError(Exception):
     pass
 
 
+def auth_headers():
+    token = st.session_state.get('salesgenie_token')
+    return {'Authorization': f'Bearer {token}'} if token else {}
+
+
 def call(method, path, **kwargs):
+    headers = dict(kwargs.pop('headers', {}) or {})
+    headers.update(auth_headers())
+    kwargs.pop('allow_redirects', None)
     try:
         # Allow more time for Gemini AI email generation
         timeout = 120 if path.startswith('/api/outreach') else 25
@@ -23,6 +31,8 @@ def call(method, path, **kwargs):
             method,
             API_URL + path,
             timeout=timeout,
+            headers=headers,
+            allow_redirects=False,
             **kwargs
         )
 

@@ -10,7 +10,7 @@ from typing import Any
 
 import requests
 import streamlit as st
-from frontend.components.hubspot_live_panel import render_hubspot_sync
+from frontend.components.api import API_URL, auth_headers
 
 st.set_page_config(page_title="CRM", page_icon="🔗", layout="wide")
 
@@ -32,8 +32,8 @@ st.markdown('''<div class="hero"><h1>SalesGenie AI · Module 5</h1>
 def call_api(method: str, path: str, *, payload: dict | None = None,
              params: dict | None = None, admin: bool = False) -> tuple[int | None, Any]:
     """Return (status, decoded body). Never silently imply CRM writes succeeded."""
-    base = st.session_state.get("m5_base_url", "http://127.0.0.1:8000").strip().rstrip("/")
-    headers = {"Accept": "application/json"}
+    base = API_URL
+    headers = {"Accept": "application/json", **auth_headers()}
     if payload is not None:
         headers["Content-Type"] = "application/json"
     if admin:
@@ -59,7 +59,10 @@ def show_result(status: int | None, data: Any, *, title: str = "API response") -
     else:
         st.error(f"{title}: HTTP {status if status is not None else 'connection failed'}")
     with st.expander("Inspect full API response", expanded=not ok):
-        st.json(data) if isinstance(data, (dict, list)) else st.code(str(data))
+        if isinstance(data, (dict, list)):
+            st.json(data)
+        else:
+            st.code(str(data))
     if status == 409:
         st.info("HTTP 409 can mean you must complete a **successful live lead/contact sync** first. A dry-run does not create a remote CRM record ID.")
     if status == 503:
@@ -94,7 +97,7 @@ def display_summary(data: dict):
 
 with st.sidebar:
     st.header("Backend connection")
-    st.text_input("FastAPI base URL", "http://127.0.0.1:8000", key="m5_base_url")
+    st.caption(f"Authenticated backend: {API_URL}")
     st.number_input("Test Lead ID", min_value=1, value=1, step=1, key="m5_lead_id")
     st.selectbox("CRM provider", ["salesforce", "hubspot"], key="m5_provider")
     st.text_input("CRM admin key (for protected operations)", type="password", key="m5_admin_key",
@@ -102,7 +105,7 @@ with st.sidebar:
     if st.button("Check backend health", use_container_width=True):
         code, body = call_api("GET", "/health")
         show_result(code, body, title="Health check")
-    st.caption("Run Uvicorn separately on port 8000. Configure credentials in your backend .env, never in this page.")
+    st.caption("Use the configured local authenticated backend.")
     st.divider()
     st.info("**Safe default:** dry-run only. A dry-run proves payload generation, not that Salesforce/HubSpot received the record.")
 
@@ -238,7 +241,7 @@ with tabs[3]:
                     st.warning("Request succeeded, but the backend did not report status=synced. Inspect the response.")
 
     if provider == "hubspot":
-        render_hubspot_sync()
+        st.info("Live HubSpot synchronization is disabled in this local authentication demo.")
 
 with tabs[4]:
     st.header("Sync logs & evaluation evidence")

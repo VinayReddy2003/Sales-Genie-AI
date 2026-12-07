@@ -1,0 +1,109 @@
+"""Local demonstration authentication. No external CRM writes are enabled."""
+import os
+import secrets
+import time
+from dataclasses import dataclass
+import jwt
+from argon2 import PasswordHasher
+from argon2.exceptions import VerificationError, InvalidHashError
+from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from pydantic import BaseModel, Field, SecretStr
+from sqlalchemy import select, delete
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.auth_models import AuthUser, AuthSession
+
+router = APIRouter(prefix='/api/auth', tags=['Authentication'])
+bearer = HTTPBearer(auto_error=False)
+passwords = PasswordHasher()
+DUMMY_HASH = passwords.hash(secrets.token_urlsafe(32))
+TTL = 3600
+
+def signing_key():
+    key = os.environ.get('SALESGENIE_JWT_SECRET', '')
+    if len(key) < 32:
+        raise RuntimeError('Set SALESGENIE_JWT_SECRET to a random secret of at least 32 characters.')
+    return key
+
+def unauthorized():
+    return HTTPException(401, 'Invalid credentials or expired session', headers={'WWW-Authenticate': 'Bearer'})
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=64)
+    password: SecretStr
+
+@dataclass
+class Identity:
+    user: AuthUser
+    jti: str
+
+def identity(credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)):
+    if credentials is None:
+        raise unauthorized()
+    try:
+        claims = jwt.decode(credentials.credentials, signing_key(), algorithms=['HS256'],
+            issuer='salesgenie-local', audience='salesgenie-api',
+            options={'require': ['sub', 'jti', 'iat', 'exp']})
+        user_id = int(claims['sub'])
+        jti = claims['jti']
+        if not isinstance(jti, str):
+            raise ValueError('Invalid session')
+    except (jwt.InvalidTokenError, ValueError, TypeError):
+        raise unauthorized()
+    session = db.get(AuthSession, jti)
+    user = db.get(AuthUser, user_id)
+    if not session or session.user_id != user_id or session.expires_at <= int(time.time()) or not user or not user.active:
+        raise unauthorized()
+    return Identity(user, jti)
+
+def require_user(request: Request, who: Identity = Depends(identity)):
+    path = request.url.path
+    # Sales users can read/modify prospects, but cannot delete or run sensitive CRM operations.
+    protected = (request.method == 'DELETE' or path.startswith('/api/crm/logs/')
+        or (path.startswith('/api/crm/') and ('/sync/' in path or path.endswith('/sync'))))
+    if protected and who.user.role != 'admin':
+        raise HTTPException(403, 'Administrator access required')
+    return who
+
+def require_admin(who: Identity = Depends(identity)):
+    if who.user.role != 'admin':
+        raise HTTPException(403, 'Administrator access required')
+    return who
+
+def local_hubspot_disabled(who: Identity = Depends(require_admin)):
+    # OAuth callbacks/webhooks need a separate, reviewed machine-authentication design.
+    raise HTTPException(503, 'Live HubSpot integration disabled in the local authentication demo')
+
+@router.post('/login')
+def login(body: LoginRequest, db: Session = Depends(get_db)):
+    username = body.username.strip().lower()
+    password = body.password.get_secret_value()
+    if len(password) > 256:
+        raise unauthorized()
+    user = db.scalar(select(AuthUser).where(AuthUser.username == username))
+    try:
+        valid = passwords.verify(user.password_hash if user else DUMMY_HASH, password)
+    except (VerificationError, InvalidHashError):
+        valid = False
+    if not valid or not user or not user.active:
+        raise unauthorized()
+    now = int(time.time())
+    jti = secrets.token_hex(32)
+    token = jwt.encode({'sub': str(user.id), 'jti': jti, 'iat': now, 'exp': now + TTL,
+        'iss': 'salesgenie-local', 'aud': 'salesgenie-api'}, signing_key(), algorithm='HS256')
+    db.execute(delete(AuthSession).where(AuthSession.expires_at <= now))
+    db.add(AuthSession(jti=jti, user_id=user.id, expires_at=now + TTL))
+    db.commit()
+    return {'access_token': token, 'token_type': 'bearer', 'expires_in': TTL,
+            'username': user.username, 'role': user.role}
+
+@router.get('/me')
+def me(who: Identity = Depends(identity)):
+    return {'username': who.user.username, 'role': who.user.role}
+
+@router.post('/logout')
+def logout(who: Identity = Depends(identity), db: Session = Depends(get_db)):
+    db.execute(delete(AuthSession).where(AuthSession.jti == who.jti))
+    db.commit()
+    return {'status': 'signed out'}
