@@ -14,5 +14,6 @@ nav = st.navigation([
     st.Page('pages/2_Lead_Intelligence.py', title='Lead Intelligence', icon=':material/psychology:'),
     st.Page('pages/3_AI_Outreach.py', title='AI Outreach', icon=':material/mail:'),
     st.Page('pages/4_Lead_Scoring.py', title='Lead Scoring', icon=':material/insights:'),
+    st.Page('pages/06_Dashboard.py', title='Dashboard', icon=':material/dashboard:'),
 ])
 nav.run()
