@@ -83,20 +83,135 @@ if errors:
     with st.expander('Data retrieval details'):
         for err in errors: st.text(err)
 
-st.subheader('Pipeline overview')
+st.subheader('Sales performance overview')
 count = len(view)
 qualified = int((view['Status'] == 'Qualified').sum())
 converted = int((view['Status'] == 'Converted').sum())
-cols = st.columns(5)
+cols = [*st.columns(3), *st.columns(3)]
 cols[0].metric('Total leads in view', count)
 cols[1].metric('Active leads', int(view['Active'].sum()))
 cols[2].metric('Qualified leads', qualified)
 cols[3].metric('Converted leads', converted)
 cols[4].metric('Recorded conversion rate', f'{100*converted/count:.1f}%' if count else '—')
+cols[5].metric(
+    'Average engagement',
+    f"{view['Engagement'].mean():.1f}/100" if count else '—'
+)
 st.caption('Recorded conversion rate = leads marked Converted ÷ leads in view; not a forecast.')
 
 if view.empty:
     st.info('No leads match the selected filters.'); st.stop()
+
+st.divider()
+chart1, chart2 = st.columns(2)
+
+with chart1:
+    st.subheader("Lead status distribution")
+
+    status_data = view["Status"].value_counts().rename_axis(
+        "Status"
+    ).reset_index(name="Leads")
+
+    donut = alt.Chart(status_data).mark_arc(
+        innerRadius=65, outerRadius=105
+    ).encode(
+        theta="Leads:Q",
+        color=alt.Color(
+            "Status:N",
+            scale=alt.Scale(
+                domain=["New", "Contacted", "Qualified", "Converted"],
+                range=["#60A5FA", "#F59E0B", "#0D9488", "#15803D"]
+            )
+        ),
+        tooltip=["Status:N", "Leads:Q"]
+    ).properties(height=280)
+
+    st.altair_chart(donut, use_container_width=True)
+
+with chart2:
+    st.subheader("Leads by industry")
+
+    industry_data = view["Industry"].value_counts().rename_axis(
+        "Industry"
+    ).reset_index(name="Leads")
+
+    bar = alt.Chart(industry_data).mark_bar(
+        color="#176F8E", cornerRadiusEnd=5
+    ).encode(
+        x="Leads:Q",
+        y=alt.Y("Industry:N", sort="-x", title=None),
+        tooltip=["Industry:N", "Leads:Q"]
+    ).properties(height=280)
+
+    st.altair_chart(bar, use_container_width=True)
+
+
+
+st.subheader("Cumulative lead growth")
+
+trend = pd.DataFrame(leads)
+trend = trend[trend["lead_id"].isin(view["Lead ID"])].copy()
+
+trend["Created"] = pd.to_datetime(
+    trend["created_at"], errors="coerce", utc=True
+)
+
+trend = trend.sort_values(
+    ["Created", "lead_id"]
+).reset_index(drop=True)
+
+trend["Lead sequence"] = range(1, len(trend) + 1)
+trend["Total leads"] = trend["Lead sequence"]
+
+trend["Currently converted"] = (
+    trend["lead_status"] == "Converted"
+).astype(int).cumsum()
+
+chart_data = trend.melt(
+    id_vars=["Lead sequence", "company_name"],
+    value_vars=["Total leads", "Currently converted"],
+    var_name="Metric",
+    value_name="Leads"
+)
+
+line = alt.Chart(chart_data).mark_line(
+    point=True,
+    strokeWidth=3
+).encode(
+    x=alt.X(
+        "Lead sequence:Q",
+        title="Lead creation order",
+        axis=alt.Axis(tickMinStep=1)
+    ),
+    y=alt.Y(
+        "Leads:Q",
+        title="Cumulative lead count",
+        axis=alt.Axis(tickMinStep=1)
+    ),
+    color=alt.Color(
+        "Metric:N",
+        scale=alt.Scale(
+            domain=["Total leads", "Currently converted"],
+            range=["#2563EB", "#16A34A"]
+        )
+    ),
+    tooltip=[
+        "Lead sequence:Q",
+        "company_name:N",
+        "Metric:N",
+        "Leads:Q"
+    ]
+).properties(height=300)
+
+st.altair_chart(line, use_container_width=True)
+
+st.caption(
+    "Cumulative counts in creation order, based on "
+    "current lead statuses, not historical conversion events."
+)
+
+st.divider()
+
 left,right = st.columns(2)
 with left:
     st.subheader('Pipeline by stage')
