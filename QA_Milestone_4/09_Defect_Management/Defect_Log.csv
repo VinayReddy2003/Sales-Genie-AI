@@ -1,0 +1,10 @@
+ID,Finding,Status,Verification
+DEF-01,Authentication regression configuration,Resolved,131 backend tests passed
+DEF-02,Migration revision mismatch in tests,Resolved,Regression passed
+DEF-03,Missing trained ML artifact,Resolved locally,demo_ml prediction verified
+DEF-04,Invalid ML prediction handling,Resolved,Regression passed
+DEF-05,Unnecessary database query work,Optimized,Integrated regression passed
+DEF-06,ML scoring above 5 ms,Open,100-lead average 7.5521 ms
+DEF-07,Concurrent load above 5 ms,Open,Locust averages above target
+DEF-08,Model accuracy below 85 percent,Open,Synthetic accuracy 64.67 percent
+DEF-09,HubSpot bridge worker coverage gap,Open,180 uncovered statements

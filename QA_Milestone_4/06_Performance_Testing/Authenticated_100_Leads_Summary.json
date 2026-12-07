@@ -1,0 +1,67 @@
+{
+  "commit": "874eb2de56e638a66a884618cd91ef242ed5972b",
+  "method": "Sequential FastAPI TestClient; authenticated requests; fresh migrated SQLite database; one excluded warm-up workflow; no network transport or concurrent load",
+  "target_leads": 100,
+  "stored_leads": 100,
+  "expected_requests": 400,
+  "executed_requests": 400,
+  "passed_requests": 400,
+  "failed_requests": 0,
+  "batch_ms": 1820.9077,
+  "overall": {
+    "count": 400,
+    "average_ms": 4.5292,
+    "median_ms": 3.6022,
+    "p95_ms": 7.7603,
+    "min_ms": 2.3754,
+    "max_ms": 13.7465
+  },
+  "workflow": {
+    "count": 100,
+    "average_ms": 18.2071,
+    "median_ms": 17.2794,
+    "p95_ms": 25.8609,
+    "min_ms": 16.023,
+    "max_ms": 32.1405
+  },
+  "endpoints": {
+    "Create lead": {
+      "count": 100,
+      "average_ms": 3.9775,
+      "median_ms": 3.6884,
+      "p95_ms": 4.893,
+      "min_ms": 3.3402,
+      "max_ms": 7.7916
+    },
+    "Lead intelligence": {
+      "count": 100,
+      "average_ms": 3.706,
+      "median_ms": 3.3371,
+      "p95_ms": 5.598,
+      "min_ms": 3.0772,
+      "max_ms": 8.0984
+    },
+    "Lead scoring": {
+      "count": 100,
+      "average_ms": 7.5521,
+      "median_ms": 7.1845,
+      "p95_ms": 10.7083,
+      "min_ms": 6.4921,
+      "max_ms": 13.7465
+    },
+    "Latest score": {
+      "count": 100,
+      "average_ms": 2.8813,
+      "median_ms": 2.6904,
+      "p95_ms": 3.5147,
+      "min_ms": 2.3754,
+      "max_ms": 5.6252
+    }
+  },
+  "prediction_modes": [
+    "demo_ml"
+  ],
+  "error": null,
+  "target_ms": 5,
+  "successful_calls_over_5ms": 115
+}
