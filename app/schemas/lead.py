@@ -20,6 +20,7 @@ class LeadBase(BaseModel):
     lead_status: LeadStatus = LeadStatus.New
     company_size: str | None = Field(default=None, max_length=30)
     engagement_score: float = Field(default=0, ge=0, le=100)
+    estimated_deal_value_inr: int | None = Field(default=None, ge=0, le=1000000000)
     notes: str | None = Field(default=None, max_length=5000)
     source: str | None = Field(default=None, max_length=100)
     is_active: bool = True
@@ -58,6 +59,7 @@ class LeadUpdate(BaseModel):
     lead_status: LeadStatus | None = None
     company_size: str | None = Field(default=None, max_length=30)
     engagement_score: float | None = Field(default=None, ge=0, le=100)
+    estimated_deal_value_inr: int | None = Field(default=None, ge=0, le=1000000000)
     notes: str | None = Field(default=None, max_length=5000)
     source: str | None = Field(default=None, max_length=100)
     is_active: bool | None = None
@@ -75,8 +77,32 @@ class LeadUpdate(BaseModel):
         return value.strip().lower() if isinstance(value, str) and value.strip() else None
 
 
+# M4: bounded read-only email validation cache
+from functools import lru_cache
+from typing import Annotated
+from pydantic import TypeAdapter, WrapValidator
+
+_read_email_adapter = TypeAdapter(EmailStr)
+
+
+@lru_cache(maxsize=2048)
+def _validated_read_email(value: str) -> str:
+    # Keep the original Pydantic EmailStr rules. Exceptions are not cached.
+    return _read_email_adapter.validate_python(value)
+
+
+def _validate_read_email(value, handler):
+    if isinstance(value, str):
+        return _validated_read_email(value)
+    return handler(value)
+
+
+CachedReadEmail = Annotated[EmailStr, WrapValidator(_validate_read_email)]
+
+
 class LeadRead(LeadBase):
     model_config = ConfigDict(from_attributes=True)
+    email: CachedReadEmail | None = None
     lead_id: int
     created_at: datetime
     updated_at: datetime

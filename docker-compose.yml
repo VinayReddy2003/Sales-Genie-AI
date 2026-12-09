@@ -1,4 +1,4 @@
-# Optional Docker setup. Set POSTGRES_PASSWORD in an uncommitted .env.
+# Local Docker deployment. Set POSTGRES_PASSWORD (URL-safe) and SALESGENIE_JWT_SECRET in a private .env.
 services:
   postgres:
     image: postgres:16-alpine
@@ -6,8 +6,6 @@ services:
       POSTGRES_USER: salesgenie
       POSTGRES_DB: salesgenie
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in a private .env file}
-    ports:
-      - "127.0.0.1:5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -19,7 +17,11 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://salesgenie:${POSTGRES_PASSWORD}@postgres:5432/salesgenie
+      SALESGENIE_JWT_SECRET: ${SALESGENIE_JWT_SECRET:?Set SALESGENIE_JWT_SECRET in a private .env file}
+      HUBSPOT_DATABASE_URL: sqlite:////tmp/salesgenie-hubspot.db
+      CRM_LIVE_SYNC_ENABLED: "false"
       LLM_PROVIDER: mock
+      PYTHONPATH: /opt/salesgenie
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -29,6 +31,7 @@ services:
     build: .
     environment:
       SALES_API_URL: http://backend:8000
+      PYTHONPATH: /opt/salesgenie
     command: ["python", "-m", "streamlit", "run", "frontend/Home.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
     ports:
       - "127.0.0.1:8501:8501"

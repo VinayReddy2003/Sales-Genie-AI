@@ -1,3 +1,5 @@
+from app.response_metrics import ResponseMetrics, ResponseTimeMiddleware
+from app.routers import analytics
 
 from contextlib import asynccontextmanager
 
@@ -14,6 +16,7 @@ from app.routers import leads, intelligence, outreach, scoring, crm, module5
 async def lifespan(app: FastAPI):
     # Run database migrations separately before startup.
     signing_key()
+    app.state.response_metrics.reset()
     yield
 
 
@@ -46,6 +49,9 @@ def create_app():
     app.include_router(outreach.router, dependencies=[Depends(require_user)])
     app.include_router(scoring.router, dependencies=[Depends(require_user)])
     app.include_router(crm.router, dependencies=[Depends(require_user)])
+    app.state.response_metrics = ResponseMetrics()
+    app.add_middleware(ResponseTimeMiddleware, metrics=app.state.response_metrics)
+    app.include_router(analytics.router, dependencies=[Depends(require_user)])
     app.include_router(module5.router, dependencies=[Depends(require_user)])
     app.include_router(hubspot_router, dependencies=[Depends(local_hubspot_disabled)])
     app.include_router(auth_router)

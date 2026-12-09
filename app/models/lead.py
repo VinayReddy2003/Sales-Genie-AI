@@ -12,6 +12,7 @@ class Lead(Base):
     __tablename__ = 'leads'
     __table_args__ = (
         CheckConstraint('engagement_score >= 0 AND engagement_score <= 100', name='ck_lead_engagement'),
+        CheckConstraint('estimated_deal_value_inr >= 0 AND estimated_deal_value_inr <= 1000000000', name='ck_lead_deal_value'),
         Index('ix_leads_company_contact', 'company_name', 'contact_name'),
     )
     lead_id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -23,6 +24,7 @@ class Lead(Base):
     lead_status: Mapped[str] = mapped_column(String(30), nullable=False, default='New', index=True)
     company_size: Mapped[str | None] = mapped_column(String(30))
     engagement_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    estimated_deal_value_inr: Mapped[int | None] = mapped_column(Integer, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text)
     source: Mapped[str | None] = mapped_column(String(100))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

@@ -9,7 +9,7 @@ from frontend.components.api import auth_headers
 BASE = os.getenv('SALES_API_URL', 'http://127.0.0.1:8018').rstrip('/')
 # Restrict this presentation utility to the local backend.
 from urllib.parse import urlparse
-if urlparse(BASE).hostname not in ('127.0.0.1', 'localhost', '::1'):
+if urlparse(BASE).hostname not in ('127.0.0.1', 'localhost', '::1') and BASE != 'http://backend:8000':
     st.error('Use a local backend URL for this read-only dashboard.'); st.stop()
 
 st.title('SalesGenie AI · Sales Dashboard')
@@ -17,7 +17,7 @@ st.caption('Intelligent sales pipeline | Local demonstration data | Read-only ov
 with st.sidebar:
     st.header('Dashboard controls')
     st.caption(f'Backend: {BASE}')
-    st.button('Refresh data', type='primary', use_container_width=True)
+    st.button('Refresh data', type='primary', width='stretch')
     st.caption('Only GET requests are used. No CRM writes or emails are sent.')
 
 errors = []
@@ -45,23 +45,30 @@ if total > len(leads):
     st.warning(f'Showing the first {len(leads)} of {total} leads returned by the API.')
 if not leads:
     st.info('No leads yet. Create leads in the SalesGenie application and refresh.'); st.stop()
+# Load detail data in one request rather than four per lead.
+batch = get('/api/analytics/lead-details', {'lead_ids': [lead['lead_id'] for lead in leads]})
+if not isinstance(batch, dict) or not isinstance(batch.get('items'), dict):
+    st.error('Unable to retrieve batched analytics. Restart the updated backend and refresh.')
+    st.stop()
+if batch.get('missing_lead_ids'):
+    errors.append('Some leads disappeared during dashboard refresh. Refresh again for a consistent view.')
 rows = []
 for lead in leads:
     lid = lead['lead_id']
-    score = get(f'/api/scoring/{lid}', allow_missing=True)
-    drafts = get(f'/api/outreach/leads/{lid}/drafts')
-    conversations = get('/api/interactions', {'lead_id': lid})
-    activities = get(f'/api/crm/activities/{lid}')
-    score = score if isinstance(score, dict) else {}
+    detail = batch['items'].get(str(lid), {})
+    score = detail.get('score') or {}
+    drafts = detail.get('drafts')
+    conversations = detail.get('conversations')
+    activities = detail.get('activities')
     rows.append({'Lead ID': lid, 'Company': lead.get('company_name', 'Unknown'),
         'Industry': lead.get('industry') or 'Unspecified', 'Status': lead.get('lead_status', 'Unspecified'),
         'Active': bool(lead.get('is_active', False)), 'Engagement': lead.get('engagement_score'),
         'Priority score': score.get('score'), 'Priority band': score.get('priority_band') or 'Not scored',
         'Conversion estimate (%)': round(score['conversion_probability'] * 100, 1) if isinstance(score.get('conversion_probability'), (int,float)) else None,
         'Prediction mode': score.get('prediction_mode') or 'Not scored', 'Next action': score.get('recommended_action') or 'Not scored',
-        'Drafts': len(drafts) if isinstance(drafts, list) else None,
-        'Conversations': len(conversations) if isinstance(conversations, list) else None,
-        'Activities': len(activities) if isinstance(activities, list) else None})
+        'Drafts': drafts,
+        'Conversations': conversations,
+        'Activities': activities})
 df = pd.DataFrame(rows)
 with st.sidebar:
     stage = st.multiselect('Lead status', ['New','Contacted','Qualified','Converted'], default=[])
@@ -76,21 +83,56 @@ if errors:
     with st.expander('Data retrieval details'):
         for err in errors: st.text(err)
 
+analytics_summary = get('/api/analytics/summary', {'active_only': str(active_only).lower()})
+
 st.subheader('Sales performance overview')
 count = len(view)
 qualified = int((view['Status'] == 'Qualified').sum())
 converted = int((view['Status'] == 'Converted').sum())
+
+# Keep KPIs consistent with charts when the loaded records are truncated or filtered.
+if isinstance(analytics_summary, dict) and not stage and not industry and total == len(leads):
+    count = analytics_summary['total_leads']
+    active = analytics_summary['active_leads']
+    qualified = analytics_summary['qualified_leads']
+    converted = analytics_summary['converted_leads']
+    rate = analytics_summary['conversion_rate']
+    engagement = analytics_summary['average_engagement']
+    source = 'Live Analytics API'
+else:
+    active = int(view['Active'].sum())
+    rate = 100 * converted / count if count else None
+    engagement = view['Engagement'].mean() if count else None
+    source = 'Filtered dashboard records'
+
 cols = [*st.columns(3), *st.columns(3)]
-cols[0].metric('Total leads in view', count)
-cols[1].metric('Active leads', int(view['Active'].sum()))
+cols[0].metric('Total leads', count)
+cols[1].metric('Active leads', active)
 cols[2].metric('Qualified leads', qualified)
 cols[3].metric('Converted leads', converted)
-cols[4].metric('Recorded conversion rate', f'{100*converted/count:.1f}%' if count else '—')
-cols[5].metric(
-    'Average engagement',
-    f"{view['Engagement'].mean():.1f}/100" if count else '—'
-)
-st.caption('Recorded conversion rate = leads marked Converted ÷ leads in view; not a forecast.')
+cols[4].metric('Recorded conversion rate', f'{rate:.1f}%' if rate is not None else 'N/A')
+cols[5].metric('Average engagement', f'{engagement:.1f}/100' if engagement is not None else 'N/A')
+st.caption(f'{source} | Recorded conversion rate, not a forecast.')
+
+st.subheader('Estimated open pipeline value')
+value_by_id = {lead['lead_id']: lead.get('estimated_deal_value_inr') for lead in leads}
+open_view = view[view['Active'] & (view['Status'] != 'Converted')]
+values = [value_by_id.get(lid) for lid in open_view['Lead ID']]
+known_values = [v for v in values if v is not None]
+value_total = sum(known_values) if known_values else None
+known_count = len(known_values)
+missing_count = len(values) - known_count
+scope = 'Displayed leads, respecting dashboard filters'
+if isinstance(analytics_summary, dict) and not stage and not industry and 'open_pipeline_value_inr' in analytics_summary:
+    value_total = analytics_summary['open_pipeline_value_inr']
+    known_count = analytics_summary['open_pipeline_known_values']
+    missing_count = analytics_summary['open_pipeline_missing_values']
+    scope = 'All stored leads, from Analytics API'
+value_col, known_col, missing_col = st.columns(3)
+value_col.metric('Known estimated deal value', f'INR {value_total:,}' if value_total is not None else 'Not recorded')
+known_col.metric('Open leads with estimates', known_count)
+missing_col.metric('Open leads without estimates', missing_count)
+st.caption(f'{scope}. Active, non-converted leads only. Known subtotal, not realized revenue; missing values are excluded.')
 
 if view.empty:
     st.info('No leads match the selected filters.'); st.stop()
@@ -119,7 +161,7 @@ with chart1:
         tooltip=["Status:N", "Leads:Q"]
     ).properties(height=280)
 
-    st.altair_chart(donut, use_container_width=True)
+    st.altair_chart(donut, width='stretch')
 
 with chart2:
     st.subheader("Leads by industry")
@@ -136,7 +178,7 @@ with chart2:
         tooltip=["Industry:N", "Leads:Q"]
     ).properties(height=280)
 
-    st.altair_chart(bar, use_container_width=True)
+    st.altair_chart(bar, width='stretch')
 
 
 
@@ -196,7 +238,7 @@ line = alt.Chart(chart_data).mark_line(
     ]
 ).properties(height=300)
 
-st.altair_chart(line, use_container_width=True)
+st.altair_chart(line, width='stretch')
 
 st.caption(
     "Cumulative counts in creation order, based on "
@@ -214,12 +256,50 @@ with left:
         x=alt.X('Stage:N',sort=['New','Contacted','Qualified','Converted'],title=None),
         y=alt.Y('Leads:Q',axis=alt.Axis(tickMinStep=1),title='Lead count'),
         color=alt.Color('Stage:N',scale=alt.Scale(domain=['New','Contacted','Qualified','Converted'],range=['#64748b','#3b82f6','#d97706','#059669']),legend=None),tooltip=['Stage','Leads'])
-    st.altair_chart(bars.properties(height=270), use_container_width=True)
+    st.altair_chart(bars.properties(height=270), width='stretch')
 with right:
     st.subheader('Engagement by company')
     bar = alt.Chart(view).mark_bar(color='#0d9488',cornerRadiusEnd=4).encode(
         y=alt.Y('Company:N',sort='-x',title=None), x=alt.X('Engagement:Q',scale=alt.Scale(domain=[0,100]),title='Engagement / 100'),tooltip=['Company','Engagement','Status'])
-    st.altair_chart(bar.properties(height=270),use_container_width=True)
+    st.altair_chart(bar.properties(height=270),width='stretch')
+
+# BEGIN M4 KANBAN
+st.subheader('Kanban sales pipeline')
+st.caption('Leads grouped by current lifecycle stage. Follows dashboard filters; scroll each column to see more leads. Change stages in Lead Management.')
+kanban_stages = ['New', 'Contacted', 'Qualified', 'Converted']
+kanban_columns = st.columns(4)
+for lane, stage_name in zip(kanban_columns, kanban_stages):
+    stage_leads = view.loc[view['Status'] == stage_name].sort_values(
+        ['Engagement', 'Lead ID'], ascending=[False, True], na_position='last'
+    )
+    with lane:
+        st.markdown(f'**{stage_name} · {len(stage_leads)}**')
+        with st.container(height=380, border=True):
+            if stage_leads.empty:
+                st.caption('No leads in this stage')
+            for _, lead in stage_leads.iterrows():
+                with st.container(border=True):
+                    st.write(str(lead['Company']))
+                    st.caption(f"Lead #{lead['Lead ID']} · {lead['Industry']}")
+                    score = lead['Engagement']
+                    st.caption(f'Engagement: {score:.0f}/100' if pd.notna(score) else 'Engagement: N/A')
+# END M4 KANBAN
+
+# Live backend response-time analytics (not a static benchmark).
+response_time_data = get('/api/analytics/response-time')
+if isinstance(response_time_data, dict) and 'sample_count' in response_time_data:
+    st.subheader('API response time')
+    average_ms = response_time_data['average_ms']
+    p95_ms = response_time_data['p95_ms']
+    timing_col, timing_info = st.columns([1, 2])
+    timing_col.metric('Average API response time',
+                      f'{average_ms:.2f} ms' if average_ms is not None else 'No samples')
+    with timing_info:
+        st.caption(f"Successful API requests sampled: {response_time_data['sample_count']} / {response_time_data['sample_limit']}")
+        st.caption(f'95th percentile: {p95_ms:.2f} ms' if p95_ms is not None else '95th percentile: unavailable')
+        st.caption('Server-side processing; rolling in-memory sample, reset on backend restart. Excludes login, failed requests and this metrics endpoint. Not a network or load-test measurement.')
+else:
+    st.caption('Live API response-time metrics unavailable. Restart the updated backend.')
 
 st.subheader('Sales activity & AI usage')
 def safe_sum(col):
@@ -229,15 +309,15 @@ a.metric('Leads with saved scores', int(view['Priority score'].notna().sum()))
 b.metric('Saved outreach drafts', safe_sum('Drafts'))
 c.metric('Saved conversations', safe_sum('Conversations'))
 d.metric('Local CRM activities', safe_sum('Activities'))
-st.caption('Drafts are not sent emails. Local activities do not demonstrate external CRM synchronization.')
+st.caption('Counts include all saved records for displayed leads, not only the latest history page. Drafts are not sent emails. Local activities do not demonstrate external CRM synchronization.')
 
 st.subheader('Lead prioritization')
 scored = view[view['Priority score'].notna()].copy()
 if not scored.empty:
     st.altair_chart(alt.Chart(scored).mark_bar(color='#2563eb',cornerRadiusEnd=4).encode(
-        y=alt.Y('Company:N',sort='-x',title=None),x=alt.X('Priority score:Q',scale=alt.Scale(domain=[0,100]),title='Rules-based priority / 100'),tooltip=['Company','Priority score','Priority band','Prediction mode']).properties(height=max(100,45*len(scored))),use_container_width=True)
+        y=alt.Y('Company:N',sort='-x',title=None),x=alt.X('Priority score:Q',scale=alt.Scale(domain=[0,100]),title='Rules-based priority / 100'),tooltip=['Company','Priority score','Priority band','Prediction mode']).properties(height=max(100,45*len(scored))),width='stretch')
 else:
     st.info('No saved scores. Calculate scores in Lead Scoring to populate this chart.')
-st.dataframe(view[['Lead ID','Company','Industry','Status','Engagement','Priority score','Priority band','Conversion estimate (%)','Prediction mode','Drafts','Conversations','Activities','Next action']], hide_index=True,use_container_width=True)
+st.dataframe(view[['Lead ID','Company','Industry','Status','Engagement','Priority score','Priority band','Conversion estimate (%)','Prediction mode','Drafts','Conversations','Activities','Next action']], hide_index=True,width='stretch')
 st.caption('Unscored leads remain blank. Heuristic estimates are not ML predictions; synthetic-demo ML estimates are not validated sales forecasts. A converted lead represents its recorded status.')
 st.download_button('Download displayed lead overview (CSV)',view.to_csv(index=False).encode('utf-8'),'salesgenie_lead_overview.csv','text/csv')
