@@ -1,10 +1,12 @@
 """Four-page app shell. Modules 5–6 are intentionally NOT exposed."""
 import streamlit as st
 from frontend.components.style import apply_style
+from frontend.components.theme_switch import render_theme_switch
 from frontend.components.session_auth import require_login, account_sidebar
 
 st.set_page_config(page_title='SalesGenie AI', page_icon='◈', layout='wide', initial_sidebar_state='expanded')
 apply_style()
+render_theme_switch()
 user = require_login()
 with st.sidebar:
     st.markdown('### ◈ SalesGenie AI')
