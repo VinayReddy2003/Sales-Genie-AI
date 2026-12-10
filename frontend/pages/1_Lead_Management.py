@@ -75,13 +75,14 @@ with tab_list:
                     stage = a.selectbox('Lead status', ['New', 'Contacted', 'Qualified', 'Converted'],
                                         index=['New', 'Contacted', 'Qualified', 'Converted'].index(lead['lead_status']))
                     engagement = b.slider('Engagement score', 0, 100, int(lead['engagement_score']), key=f'eng_{chosen_id}')
+                    deal_value = st.number_input('Estimated deal value (INR)', min_value=0, max_value=1000000000, value=lead.get('estimated_deal_value_inr'), step=1000, format='%d', help='Leave blank if unknown. Whole rupees only.')
                     notes = st.text_area('Notes', lead['notes'] or '', height=90)
                     active = st.checkbox('Active lead', value=lead['is_active'])
                     submitted = st.form_submit_button('Save changes', type='primary')
                 if submitted:
                     payload = {'company_name': company, 'contact_name': contact or None, 'industry': industry or None,
                                'email': email or None, 'phone': phone or None, 'company_size': size or None,
-                               'lead_status': stage, 'engagement_score': engagement, 'notes': notes or None, 'is_active': active}
+                               'lead_status': stage, 'engagement_score': engagement, 'notes': notes or None, 'is_active': active, 'estimated_deal_value_inr': deal_value}
                     try:
                         call('PATCH', f'/api/leads/{chosen_id}', json=payload)
                         st.success('Lead updated.')
@@ -104,6 +105,7 @@ with tab_new:
         stage = c1.selectbox('Lifecycle stage', ['New', 'Contacted', 'Qualified', 'Converted'])
         source = c2.text_input('Lead source', placeholder='e.g. Webinar')
         engagement = st.slider('Engagement score (0–100)', 0, 100, 20)
+        deal_value = st.number_input('Estimated deal value (INR)', min_value=0, max_value=1000000000, value=None, step=1000, format='%d', help='Leave blank if unknown. Whole rupees only.')
         notes = st.text_area('Notes', height=85)
         submitted = st.form_submit_button('Add prospect', type='primary')
     if submitted:
@@ -111,7 +113,7 @@ with tab_new:
             call('POST', '/api/leads', json={'company_name': company, 'contact_name': contact or None,
                 'industry': industry or None, 'email': email or None, 'phone': phone or None,
                 'company_size': size or None, 'lead_status': stage, 'engagement_score': engagement,
-                'notes': notes or None, 'source': source or None})
+                'notes': notes or None, 'source': source or None, 'estimated_deal_value_inr': deal_value})
             st.success('Prospect created successfully.')
             st.rerun()
         except ApiError as exc:
@@ -120,7 +122,7 @@ with tab_new:
 with tab_import:
     st.subheader('Import prospects from CSV')
     st.caption('Rows are checked individually. One invalid row will not prevent valid rows from importing.')
-    st.code('company_name,industry,contact_name,email,phone,lead_status,company_size,engagement_score,source', language='text')
+    st.code('company_name,industry,contact_name,email,phone,lead_status,company_size,engagement_score,source,estimated_deal_value_inr', language='text')
     uploaded = st.file_uploader('Choose a UTF-8 CSV file', type=['csv'])
     policy = st.radio('When a duplicate is found', ['reject', 'skip', 'update_existing'], horizontal=True,
                       help='A duplicate matches by email or company + contact name.')

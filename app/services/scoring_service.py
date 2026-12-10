@@ -1,9 +1,8 @@
 """Explainable 0–100 prioritization, distinct from a model probability estimate."""
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.models import LeadScore
+from app.models import LeadScore, CompanyInsight
 from app.ml.predict import predict
-from app.services.intelligence_service import latest as latest_insight
 from app.services.recommendation_service import recommend
 
 
@@ -26,7 +25,11 @@ def score_factors(lead, has_insight: bool):
 
 
 def compute(db: Session, lead):
-    has_insight = latest_insight(db, lead.lead_id) is not None
+    has_insight = db.scalar(
+        select(CompanyInsight.insight_id)
+        .where(CompanyInsight.lead_id == lead.lead_id)
+        .limit(1)
+    ) is not None
     score, band, factors = score_factors(lead, has_insight)
     probability, mode, version = predict(lead)
     recommendation = recommend(lead, score, probability)
@@ -40,4 +43,4 @@ def compute(db: Session, lead):
 
 def latest(db: Session, lead_id: int):
     return db.scalars(select(LeadScore).where(LeadScore.lead_id == lead_id)
-                      .order_by(LeadScore.created_at.desc(), LeadScore.score_id.desc())).first()
+                      .order_by(LeadScore.created_at.desc(), LeadScore.score_id.desc()).limit(1)).first()

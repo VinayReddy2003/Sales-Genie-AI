@@ -1,0 +1,6 @@
+Model,accuracy,balanced_accuracy,precision,recall,f1,roc_auc
+Logistic Regression,72.0,65.98,63.05,46.82,52.97,74.45
+Random Forest,70.67,64.49,60.08,44.84,51.02,70.3
+Gradient Boosting,69.56,63.84,58.28,45.57,50.09,69.09
+Extra Trees,66.44,60.35,51.62,40.97,45.55,66.44
+Dummy Classifier,65.78,50.0,0.0,0.0,0.0,50.0

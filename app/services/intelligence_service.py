@@ -75,4 +75,4 @@ def analyze(db: Session, lead: Lead):
 
 def latest(db: Session, lead_id: int):
     return db.scalars(select(CompanyInsight).where(CompanyInsight.lead_id == lead_id)
-                      .order_by(CompanyInsight.created_at.desc(), CompanyInsight.insight_id.desc())).first()
+                      .order_by(CompanyInsight.created_at.desc(), CompanyInsight.insight_id.desc()).limit(1)).first()

@@ -1,0 +1,26 @@
+[
+  {
+    "endpoint": "Lead Intelligence",
+    "requests": 50,
+    "average_ms": 2.4262,
+    "median_ms": 2.3906,
+    "p95_ms": 2.6824,
+    "max_ms": 3.4691
+  },
+  {
+    "endpoint": "Lead Scoring",
+    "requests": 50,
+    "average_ms": 4.88,
+    "median_ms": 4.8684,
+    "p95_ms": 5.1948,
+    "max_ms": 5.2729
+  },
+  {
+    "endpoint": "Latest Score",
+    "requests": 50,
+    "average_ms": 1.6935,
+    "median_ms": 1.6382,
+    "p95_ms": 2.0489,
+    "max_ms": 2.3614
+  }
+]

@@ -1,0 +1,97 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/vinayreddy/Downloads/salesgenie/salesgenie-auth-local
+plugins: locust-2.48.0, cov-7.1.0, metadata-3.1.1, html-4.2.0, playwright-0.10.0, anyio-4.16.0
+collected 131 items
+
+tests/test_auth_local.py .........                                       [  6%]
+tests/test_crm.py ....................                                   [ 22%]
+tests/test_crm_logging.py ..                                             [ 23%]
+tests/test_database.py ...                                               [ 25%]
+tests/test_gemini_provider.py ..                                         [ 27%]
+tests/test_import.py ..............                                      [ 38%]
+tests/test_intelligence_scoring.py ................                      [ 50%]
+tests/test_leads.py .....................                                [ 66%]
+tests/test_m4_outreach_robustness.py .........                           [ 73%]
+tests/test_m4_prediction_robustness.py .........                         [ 80%]
+tests/test_module5.py .......                                            [ 85%]
+tests/test_outreach.py .......                                           [ 90%]
+tests/test_outreach_length.py ..                                         [ 92%]
+tests/test_sync.py ..........                                            [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/vinayreddy/Downloads/salesgenie/salesgenie-auth-local/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+app/__init__.py                                0      0   100%
+app/api/__init__.py                            0      0   100%
+app/api/hubspot_routes.py                    106     39    63%   20, 31-37, 43, 60, 84-99, 107-114, 125-127, 131-136, 140-143
+app/auth.py                                   89      3    97%   26, 51, 83
+app/auth_models.py                            15      0   100%
+app/auth_seed.py                              23     23     0%   2-25
+app/config.py                                 25      0   100%
+app/database.py                               27      3    89%   30, 37-38
+app/integrations/__init__.py                   0      0   100%
+app/integrations/hubspot/__init__.py           0      0   100%
+app/integrations/hubspot/client.py            65     36    45%   39-76, 94-96, 99-109, 116, 123-152, 155-164
+app/integrations/hubspot/config.py            35      0   100%
+app/integrations/hubspot/mapper.py            21      1    95%   18
+app/integrations/hubspot/models.py            64      0   100%
+app/integrations/hubspot/oauth.py             52     14    73%   32, 35-48
+app/integrations/hubspot/sync_service.py      78      8    90%   49-50, 95-99, 103
+app/integrations/hubspot/webhooks.py          25      1    96%   13
+app/main.py                                   35      0   100%
+app/ml/__init__.py                             0      0   100%
+app/ml/evaluate.py                            14      3    79%   13-14, 18
+app/ml/predict.py                             29      0   100%
+app/ml/preprocessing.py                        6      0   100%
+app/ml/train.py                               46      8    83%   27, 29, 61-66
+app/models/__init__.py                         5      0   100%
+app/models/company_insight.py                 22      0   100%
+app/models/crm_sync_log.py                    15      0   100%
+app/models/lead.py                            26      0   100%
+app/models/lead_score.py                      23      0   100%
+app/models/outreach_campaign.py               20      0   100%
+app/models/sales_interaction.py               25      0   100%
+app/routers/__init__.py                        0      0   100%
+app/routers/crm.py                            50      1    98%   54
+app/routers/intelligence.py                   17      0   100%
+app/routers/leads.py                          32      1    97%   31
+app/routers/module5.py                       159     80    50%   21-23, 27-29, 44, 47, 51-72, 80, 106-109, 137, 140, 145-173, 195, 197-218
+app/routers/outreach.py                       14      0   100%
+app/routers/scoring.py                        21      0   100%
+app/schemas.py                                41     41     0%   1-44
+app/schemas/__init__.py                        0      0   100%
+app/schemas/crm.py                            40      0   100%
+app/schemas/intelligence.py                   22      0   100%
+app/schemas/lead.py                           82      2    98%   38, 69
+app/schemas/module5.py                        42      0   100%
+app/schemas/outreach.py                       21      0   100%
+app/schemas/scoring.py                        25      0   100%
+app/services.py                               33     33     0%   1-76
+app/services/__init__.py                       0      0   100%
+app/services/conversation_service.py          35     19    46%   25-51
+app/services/crm_service.py                   79      9    89%   72-73, 75-77, 85, 103, 111, 152, 162
+app/services/intelligence_service.py          38      1    97%   54
+app/services/lead_service.py                 135     20    85%   40, 54-56, 76-78, 95, 115-116, 139-142, 155-158, 161, 163
+app/services/outreach_service.py              86      5    94%   53, 55, 158-160
+app/services/recommendation_service.py        14      2    86%   11, 32
+app/services/scoring_service.py               24      0   100%
+app/utils/__init__.py                          0      0   100%
+app/utils/duplicate_detection.py              15      0   100%
+app/utils/validation.py                       23      6    74%   12, 15, 23-26
+app/workers/__init__.py                        0      0   100%
+app/workers/lead_hubspot_bridge.py           180    180     0%   2-228
+app/workers/sync_worker.py                    50     13    74%   15, 45-56
+------------------------------------------------------------------------
+TOTAL                                       2169    552    75%
+Coverage HTML written to dir QA_Milestone_4/08_Statement_Coverage/htmlcov
+Coverage XML written to file QA_Milestone_4/08_Statement_Coverage/Coverage.xml
+======================== 131 passed, 1 warning in 8.73s ========================

@@ -38,9 +38,16 @@ def list_leads(db: Session, search: str | None = None, status: str | None = None
         query = query.where(func.lower(Lead.industry) == industry.strip().lower())
     if active_only:
         query = query.where(Lead.is_active.is_(True))
-    count = db.scalar(select(func.count()).select_from(query.subquery())) or 0
-    items = list(db.scalars(query.order_by(Lead.created_at.desc(), Lead.lead_id.desc()).offset((page - 1) * page_size).limit(page_size)))
-    return {'total': count, 'page': page, 'page_size': page_size, 'items': items}
+    # Fetch one extra record. On a terminal page, its position gives the exact total.
+    # For a nonterminal or out-of-range page, retain the original count query.
+    offset = (page - 1) * page_size
+    records = list(db.scalars(query.order_by(Lead.created_at.desc(), Lead.lead_id.desc())
+                              .offset(offset).limit(page_size + 1)))
+    if len(records) <= page_size and (records or page == 1):
+        count = offset + len(records)
+    else:
+        count = db.scalar(select(func.count()).select_from(query.subquery())) or 0
+    return {'total': count, 'page': page, 'page_size': page_size, 'items': records[:page_size]}
 
 
 def create(db: Session, body: LeadCreate):

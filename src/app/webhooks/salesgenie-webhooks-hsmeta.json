@@ -1,0 +1,103 @@
+{
+  "uid": "salesgenie_webhooks",
+  "type": "webhooks",
+  "config": {
+    "settings": {
+      "targetUrl": "https://salesgenie-team-project.vercel.app/api/hubspot/webhooks",
+      "maxConcurrentRequests": 6
+    },
+    "subscriptions": {
+      "crmObjects": [],
+      "legacyCrmObjects": [
+        {
+          "subscriptionType": "contact.creation",
+          "active": true
+        },
+        {
+          "subscriptionType": "contact.propertyChange",
+          "propertyName": "email",
+          "active": true
+        },
+        {
+          "subscriptionType": "contact.propertyChange",
+          "propertyName": "firstname",
+          "active": true
+        },
+        {
+          "subscriptionType": "contact.propertyChange",
+          "propertyName": "lastname",
+          "active": true
+        },
+        {
+          "subscriptionType": "contact.propertyChange",
+          "propertyName": "phone",
+          "active": true
+        },
+        {
+          "subscriptionType": "contact.propertyChange",
+          "propertyName": "jobtitle",
+          "active": true
+        },
+        {
+          "subscriptionType": "company.creation",
+          "active": true
+        },
+        {
+          "subscriptionType": "company.propertyChange",
+          "propertyName": "name",
+          "active": true
+        },
+        {
+          "subscriptionType": "company.propertyChange",
+          "propertyName": "domain",
+          "active": true
+        },
+        {
+          "subscriptionType": "company.propertyChange",
+          "propertyName": "phone",
+          "active": true
+        },
+        {
+          "subscriptionType": "company.propertyChange",
+          "propertyName": "city",
+          "active": true
+        },
+        {
+          "subscriptionType": "company.propertyChange",
+          "propertyName": "website",
+          "active": true
+        },
+        {
+          "subscriptionType": "deal.creation",
+          "active": true
+        },
+        {
+          "subscriptionType": "deal.propertyChange",
+          "propertyName": "dealname",
+          "active": true
+        },
+        {
+          "subscriptionType": "deal.propertyChange",
+          "propertyName": "amount",
+          "active": true
+        },
+        {
+          "subscriptionType": "deal.propertyChange",
+          "propertyName": "pipeline",
+          "active": true
+        },
+        {
+          "subscriptionType": "deal.propertyChange",
+          "propertyName": "dealstage",
+          "active": true
+        },
+        {
+          "subscriptionType": "deal.propertyChange",
+          "propertyName": "closedate",
+          "active": true
+        }
+      ],
+      "hubEvents": []
+    }
+  }
+}
