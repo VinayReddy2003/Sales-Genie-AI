@@ -1,0 +1,260 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayreddy/Desktop/SalesGenie-QA-Final/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vinayreddy/Desktop/SalesGenie-QA-Final
+plugins: locust-2.48.0, cov-7.1.0, playwright-0.10.0, anyio-4.16.0
+collecting ... collected 182 items
+
+tests/test_access_management.py::test_anonymous_access_denied[GET-/api/access/requests] PASSED [  0%]
+tests/test_access_management.py::test_anonymous_access_denied[POST-/api/access/requests/1/approve] PASSED [  1%]
+tests/test_access_management.py::test_anonymous_access_denied[POST-/api/access/requests/1/reject] PASSED [  1%]
+tests/test_access_management.py::test_anonymous_access_denied[POST-/api/access/requests/1/revoke] PASSED [  2%]
+tests/test_access_management.py::test_sales_user_access_denied[GET-/api/access/requests] PASSED [  2%]
+tests/test_access_management.py::test_sales_user_access_denied[POST-/api/access/requests/1/approve] PASSED [  3%]
+tests/test_access_management.py::test_sales_user_access_denied[POST-/api/access/requests/1/reject] PASSED [  3%]
+tests/test_access_management.py::test_sales_user_access_denied[POST-/api/access/requests/1/revoke] PASSED [  4%]
+tests/test_access_management.py::test_admin_can_view_requests PASSED     [  4%]
+tests/test_access_management.py::test_admin_can_approve PASSED           [  5%]
+tests/test_access_management.py::test_admin_can_reject PASSED            [  6%]
+tests/test_access_management.py::test_duplicate_approval_denied PASSED   [  6%]
+tests/test_access_management.py::test_missing_request PASSED             [  7%]
+tests/test_access_management.py::test_revoke_invalidates_session PASSED  [  7%]
+tests/test_access_management.py::test_admin_can_reapprove PASSED         [  8%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/leads] PASSED   [  8%]
+tests/test_auth_local.py::test_anonymous_denied[POST-/api/leads] PASSED  [  9%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/scoring/model/status] PASSED [  9%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/crm/mappings/hubspot] PASSED [ 10%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/interactions?lead_id=1] PASSED [ 10%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/hubspot/status] PASSED [ 11%]
+tests/test_auth_local.py::test_login_and_logout PASSED                   [ 12%]
+tests/test_auth_local.py::test_sales_and_admin_permissions PASSED        [ 12%]
+tests/test_auth_local.py::test_invalid_token PASSED                      [ 13%]
+tests/test_crm.py::test_salesforce_mapping PASSED                        [ 13%]
+tests/test_crm.py::test_hubspot_mapping PASSED                           [ 14%]
+tests/test_crm.py::test_unknown_provider PASSED                          [ 14%]
+tests/test_crm.py::test_salesforce_preview_uses_existing_lead PASSED     [ 15%]
+tests/test_crm.py::test_hubspot_preview PASSED                           [ 15%]
+tests/test_crm.py::test_missing_lead PASSED                              [ 16%]
+tests/test_crm.py::test_salesforce_requires_contact_name PASSED          [ 17%]
+tests/test_crm.py::test_hubspot_requires_email PASSED                    [ 17%]
+tests/test_crm.py::test_dry_run_no_network PASSED                        [ 18%]
+tests/test_crm.py::test_live_requires_confirmation PASSED                [ 18%]
+tests/test_crm.py::test_live_off_by_default PASSED                       [ 19%]
+tests/test_crm.py::test_live_rejects_missing_admin_key PASSED            [ 19%]
+tests/test_crm.py::test_live_hubspot_upsert_success_mocked PASSED        [ 20%]
+tests/test_crm.py::test_live_salesforce_create_success_mocked PASSED     [ 20%]
+tests/test_crm.py::test_provider_failure_returns_sanitized_error PASSED  [ 21%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[https://evil.example.com] PASSED [ 21%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[http://example.my.salesforce.com] PASSED [ 22%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[https://example.my.salesforce.com.evil.example.com] PASSED [ 23%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[https://example.my.salesforce.com/extra] PASSED [ 23%]
+tests/test_crm.py::test_http_transport_uses_bearer_without_real_network PASSED [ 24%]
+tests/test_crm_logging.py::test_dry_run_creates_audit_record PASSED      [ 24%]
+tests/test_crm_logging.py::test_audit_log_requires_admin_key PASSED      [ 25%]
+tests/test_database.py::test_sqlite_foreign_keys_enabled PASSED          [ 25%]
+tests/test_database.py::test_sqlite_waits_for_short_locks PASSED         [ 26%]
+tests/test_database.py::test_model_registry_has_all_four_tables PASSED   [ 26%]
+tests/test_gemini_provider.py::test_gemini_openai_compatible_json_request PASSED [ 27%]
+tests/test_gemini_provider.py::test_no_api_key_skips_remote_request PASSED [ 28%]
+tests/test_google_auth.py::test_google_not_configured PASSED             [ 28%]
+tests/test_google_auth.py::test_google_start_redirect PASSED             [ 29%]
+tests/test_google_auth.py::test_callback_without_state PASSED            [ 29%]
+tests/test_google_auth.py::test_callback_wrong_state PASSED              [ 30%]
+tests/test_google_auth.py::test_invalid_handoff PASSED                   [ 30%]
+tests/test_google_auth.py::test_new_google_user_pending PASSED           [ 31%]
+tests/test_google_auth.py::test_invalid_google_identity[claims0] PASSED  [ 31%]
+tests/test_google_auth.py::test_invalid_google_identity[claims1] PASSED  [ 32%]
+tests/test_google_auth.py::test_invalid_google_identity[claims2] PASSED  [ 32%]
+tests/test_google_auth.py::test_invalid_google_identity[claims3] PASSED  [ 33%]
+tests/test_google_auth.py::test_pending_user_cannot_sign_in PASSED       [ 34%]
+tests/test_google_auth.py::test_approved_google_user_login PASSED        [ 34%]
+tests/test_google_auth.py::test_expired_google_handoff PASSED            [ 35%]
+tests/test_google_auth.py::test_revoked_google_handoff PASSED            [ 35%]
+tests/test_google_auth.py::test_google_callback_unicode_state PASSED     [ 36%]
+tests/test_google_auth.py::test_google_callback_state_replay PASSED      [ 36%]
+tests/test_import.py::test_import_multirow_partial PASSED                [ 37%]
+tests/test_import.py::test_import_duplicate_reject PASSED                [ 37%]
+tests/test_import.py::test_import_duplicate_skip PASSED                  [ 38%]
+tests/test_import.py::test_import_duplicate_update PASSED                [ 39%]
+tests/test_import.py::test_import_missing_company PASSED                 [ 39%]
+tests/test_import.py::test_import_bad_number PASSED                      [ 40%]
+tests/test_import.py::test_import_bad_header PASSED                      [ 40%]
+tests/test_import.py::test_import_wrong_extension PASSED                 [ 41%]
+tests/test_import.py::test_import_bad_policy PASSED                      [ 41%]
+tests/test_import.py::test_import_row_normalization PASSED               [ 42%]
+tests/test_import.py::test_import_duplicate_normalized_headers PASSED    [ 42%]
+tests/test_import.py::test_import_empty_header PASSED                    [ 43%]
+tests/test_import.py::test_import_extra_columns_rejects_bad_row_only PASSED [ 43%]
+tests/test_import.py::test_import_unknown_headers_are_not_silently_discarded PASSED [ 44%]
+tests/test_intelligence_scoring.py::test_analyze PASSED                  [ 45%]
+tests/test_intelligence_scoring.py::test_intelligence_saved PASSED       [ 45%]
+tests/test_intelligence_scoring.py::test_intelligence_gaps PASSED        [ 46%]
+tests/test_intelligence_scoring.py::test_score PASSED                    [ 46%]
+tests/test_intelligence_scoring.py::test_scoring_saved PASSED            [ 47%]
+tests/test_intelligence_scoring.py::test_missing_scoring_and_intelligence PASSED [ 47%]
+tests/test_intelligence_scoring.py::test_intelligence_bonus PASSED       [ 48%]
+tests/test_intelligence_scoring.py::test_model_status PASSED             [ 48%]
+tests/test_intelligence_scoring.py::test_prediction_varies PASSED        [ 49%]
+tests/test_intelligence_scoring.py::test_recommend_no_channel PASSED     [ 50%]
+tests/test_intelligence_scoring.py::test_recommend_contacted PASSED      [ 50%]
+tests/test_intelligence_scoring.py::test_cascade_foreign_keys PASSED     [ 51%]
+tests/test_intelligence_scoring.py::test_api_contract_openapi PASSED     [ 51%]
+tests/test_intelligence_scoring.py::test_migrations PASSED               [ 52%]
+tests/test_intelligence_scoring.py::test_real_training_metrics_from_synthetic_csv PASSED [ 52%]
+tests/test_intelligence_scoring.py::test_converted_status_not_predicted PASSED [ 53%]
+tests/test_leads.py::test_health PASSED                                  [ 53%]
+tests/test_leads.py::test_create PASSED                                  [ 54%]
+tests/test_leads.py::test_get PASSED                                     [ 54%]
+tests/test_leads.py::test_update PASSED                                  [ 55%]
+tests/test_leads.py::test_delete PASSED                                  [ 56%]
+tests/test_leads.py::test_missing_lead PASSED                            [ 56%]
+tests/test_leads.py::test_search PASSED                                  [ 57%]
+tests/test_leads.py::test_filters PASSED                                 [ 57%]
+tests/test_leads.py::test_pagination PASSED                              [ 58%]
+tests/test_leads.py::test_invalid_create[company_name-   ] PASSED        [ 58%]
+tests/test_leads.py::test_invalid_create[lead_status-Won] PASSED         [ 59%]
+tests/test_leads.py::test_invalid_create[engagement_score-101] PASSED    [ 59%]
+tests/test_leads.py::test_invalid_create[engagement_score--1] PASSED     [ 60%]
+tests/test_leads.py::test_invalid_create[email-this-is-not-email] PASSED [ 60%]
+tests/test_leads.py::test_duplicate_email PASSED                         [ 61%]
+tests/test_leads.py::test_duplicate_company_contact PASSED               [ 62%]
+tests/test_leads.py::test_duplicate_update PASSED                        [ 62%]
+tests/test_leads.py::test_required_update_null PASSED                    [ 63%]
+tests/test_leads.py::test_not_nullable_email PASSED                      [ 63%]
+tests/test_leads.py::test_no_extraneous_fields PASSED                    [ 64%]
+tests/test_leads.py::test_search_treats_like_wildcards_as_literals PASSED [ 64%]
+tests/test_m4_analytics.py::test_empty_analytics PASSED                  [ 65%]
+tests/test_m4_analytics.py::test_analytics_summary PASSED                [ 65%]
+tests/test_m4_analytics.py::test_active_filter PASSED                    [ 66%]
+tests/test_m4_analytics.py::test_analytics_requires_authentication PASSED [ 67%]
+tests/test_m4_api_latency.py::test_latency_pagination_and_total PASSED   [ 67%]
+tests/test_m4_api_latency.py::test_latency_full_terminal_page PASSED     [ 68%]
+tests/test_m4_dashboard_batch.py::test_batch_missing_and_empty_details PASSED [ 68%]
+tests/test_m4_dashboard_batch.py::test_batch_latest_score_and_counts PASSED [ 69%]
+tests/test_m4_dashboard_batch.py::test_batch_limit_and_auth PASSED       [ 69%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[None] PASSED [ 70%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[invalid_data1] PASSED [ 70%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[123] PASSED [ 71%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[True] PASSED [ 71%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[invalid] PASSED [ 72%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[invalid_data5] PASSED [ 73%]
+tests/test_m4_outreach_robustness.py::test_invalid_ai_response[invalid_data6] PASSED [ 73%]
+tests/test_m4_outreach_robustness.py::test_valid_ai_response PASSED      [ 74%]
+tests/test_m4_outreach_robustness.py::test_prompt_protection PASSED      [ 74%]
+tests/test_m4_pipeline_value.py::test_pipeline_value_unknown_and_update PASSED [ 75%]
+tests/test_m4_pipeline_value.py::test_pipeline_value_scope PASSED        [ 75%]
+tests/test_m4_pipeline_value.py::test_invalid_pipeline_value[-1] PASSED  [ 76%]
+tests/test_m4_pipeline_value.py::test_invalid_pipeline_value[1000000001] PASSED [ 76%]
+tests/test_m4_pipeline_value.py::test_invalid_pipeline_value[12.5] PASSED [ 77%]
+tests/test_m4_prediction_robustness.py::test_missing_model PASSED        [ 78%]
+tests/test_m4_prediction_robustness.py::test_corrupted_model PASSED      [ 78%]
+tests/test_m4_prediction_robustness.py::test_model_inference_failure PASSED [ 79%]
+tests/test_m4_prediction_robustness.py::test_invalid_probability[nan] PASSED [ 79%]
+tests/test_m4_prediction_robustness.py::test_invalid_probability[inf] PASSED [ 80%]
+tests/test_m4_prediction_robustness.py::test_invalid_probability[-0.2] PASSED [ 80%]
+tests/test_m4_prediction_robustness.py::test_invalid_probability[1.5] PASSED [ 81%]
+tests/test_m4_prediction_robustness.py::test_valid_probability PASSED    [ 81%]
+tests/test_m4_prediction_robustness.py::test_converted_lead PASSED       [ 82%]
+tests/test_m4_read_validation.py::test_read_email_cache_preserves_normalization PASSED [ 82%]
+tests/test_m4_read_validation.py::test_invalid_email_still_rejected_on_read_and_write PASSED [ 83%]
+tests/test_m4_response_time.py::test_response_time_initial_and_exclusions PASSED [ 84%]
+tests/test_m4_response_time.py::test_response_time_records_success PASSED [ 84%]
+tests/test_m4_response_time.py::test_response_time_auth PASSED           [ 85%]
+tests/test_m4_response_time.py::test_rolling_sample PASSED               [ 85%]
+tests/test_module5.py::test_summary_rule_based_and_persistence PASSED    [ 86%]
+tests/test_module5.py::test_no_fake_record_for_missing_lead PASSED       [ 86%]
+tests/test_module5.py::test_activity_create_and_list PASSED              [ 87%]
+tests/test_module5.py::test_no_activity_remote_push_without_lead_sync PASSED [ 87%]
+tests/test_module5.py::test_stage_mapping_exposed PASSED                 [ 88%]
+tests/test_module5.py::test_live_stage_requires_server_enablement PASSED [ 89%]
+tests/test_module5.py::test_empty_transcript_rejected PASSED             [ 89%]
+tests/test_outreach.py::test_outreach_generates_draft PASSED             [ 90%]
+tests/test_outreach.py::test_outreach_fallback_is_explicit PASSED        [ 90%]
+tests/test_outreach.py::test_outreach_history PASSED                     [ 91%]
+tests/test_outreach.py::test_outreach_tones_and_goals PASSED             [ 91%]
+tests/test_outreach.py::test_invalid_outreach_goal PASSED                [ 92%]
+tests/test_outreach.py::test_missing_outreach_lead PASSED                [ 92%]
+tests/test_outreach.py::test_email_no_unverified_claims PASSED           [ 93%]
+tests/test_outreach_length.py::test_concise_tone_still_respects_long_length PASSED [ 93%]
+tests/test_outreach_length.py::test_all_lengths_are_distinct_in_local_mode PASSED [ 94%]
+tests/test_sync.py::test_signature PASSED                                [ 95%]
+tests/test_sync.py::test_v1_signature PASSED                             [ 95%]
+tests/test_sync.py::test_state_one_time PASSED                           [ 96%]
+tests/test_sync.py::test_refresh_encrypted PASSED                        [ 96%]
+tests/test_sync.py::test_two_directions_no_loop PASSED                   [ 97%]
+tests/test_sync.py::test_pending_conflict PASSED                         [ 97%]
+tests/test_sync.py::test_duplicate_event_and_atomic_rollback PASSED      [ 98%]
+tests/test_sync.py::test_retry PASSED                                    [ 98%]
+tests/test_sync.py::test_archived PASSED                                 [ 99%]
+tests/test_sync.py::test_api_auth_and_webhook PASSED                     [100%]
+
+- generated xml file: /Users/vinayreddy/Desktop/SalesGenie-QA-Final/QA_Final_Validation/01_Gap_Audit/regression.xml -
+============================= 182 passed in 21.78s =============================
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+app/__init__.py                                0      0      0      0   100%
+app/access_management.py                      58      4     10      2    91%   108-109, 152-153
+app/api/__init__.py                            0      0      0      0   100%
+app/api/hubspot_routes.py                    106     39     40      9    56%   20, 27->exit, 31-37, 41->exit, 43, 55->exit, 57->exit, 60, 61->exit, 64->63, 66->63, 67->63, 84-99, 107-114, 125-127, 131-136, 140-143
+app/auth.py                                   97      4     20      4    93%   26, 51, 83, 96
+app/auth_models.py                            37      0      0      0   100%
+app/auth_seed.py                              23     23      6      0     0%   2-25
+app/config.py                                 29      0      0      0   100%
+app/database.py                               27      3      4      2    84%   15->17, 18->25, 30, 37-38
+app/google_auth.py                           136     13     28      5    89%   62, 235-236, 257-258, 275-276, 283-284, 347-348, 366-367
+app/integrations/__init__.py                   0      0      0      0   100%
+app/integrations/hubspot/__init__.py           0      0      0      0   100%
+app/integrations/hubspot/client.py            65     36     16      2    38%   20->exit, 39-76, 94-96, 99-109, 116, 123-152, 155-164
+app/integrations/hubspot/config.py            35      0      8      4    91%   35->exit, 36->exit, 37->exit, 38->exit
+app/integrations/hubspot/mapper.py            21      1     16      6    81%   10->exit, 11->exit, 16->13, 18, 25->exit, 26->exit
+app/integrations/hubspot/models.py            64      0     10      2    97%   61->69, 73->exit
+app/integrations/hubspot/oauth.py             52     14     24      5    64%   31->exit, 32, 35-48, 54->exit, 55->exit, 57->exit
+app/integrations/hubspot/sync_service.py      78      8     38     11    80%   14->exit, 27->exit, 28->exit, 29->exit, 33->exit, 35->exit, 49-50, 72->exit, 79->exit, 80->exit, 88->exit, 95-99, 103
+app/integrations/hubspot/webhooks.py          25      1      8      1    94%   13, 26->exit
+app/main.py                                   45      0      0      0   100%
+app/ml/__init__.py                             0      0      0      0   100%
+app/ml/evaluate.py                            14      3      4      2    72%   13-14, 18
+app/ml/predict.py                             29      0      8      0   100%
+app/ml/preprocessing.py                        6      0      0      0   100%
+app/ml/train.py                               46      8      6      3    79%   27, 29, 61-66
+app/models/__init__.py                         5      0      0      0   100%
+app/models/company_insight.py                 22      0      0      0   100%
+app/models/crm_sync_log.py                    15      0      0      0   100%
+app/models/lead.py                            27      0      0      0   100%
+app/models/lead_score.py                      23      0      0      0   100%
+app/models/outreach_campaign.py               20      0      0      0   100%
+app/models/sales_interaction.py               25      0      0      0   100%
+app/response_metrics.py                       38      0      6      0   100%
+app/routers/__init__.py                        0      0      0      0   100%
+app/routers/analytics.py                      47      0      6      0   100%
+app/routers/crm.py                            50      1     10      1    97%   54
+app/routers/intelligence.py                   17      0      2      0   100%
+app/routers/leads.py                          32      1      4      1    94%   31
+app/routers/module5.py                       159     80     48      9    43%   21-23, 27-29, 44, 47, 51-72, 77->79, 80, 83->92, 106-109, 137, 140, 145-173, 195, 197-218
+app/routers/outreach.py                       14      0      0      0   100%
+app/routers/scoring.py                        21      0      2      0   100%
+app/schemas.py                                41     41      0      0     0%   1-44
+app/schemas/__init__.py                        0      0      0      0   100%
+app/schemas/crm.py                            40      0      0      0   100%
+app/schemas/intelligence.py                   22      0      0      0   100%
+app/schemas/lead.py                           97      3      8      3    94%   39, 71, 97
+app/schemas/module5.py                        42      0      0      0   100%
+app/schemas/outreach.py                       21      0      0      0   100%
+app/schemas/scoring.py                        25      0      0      0   100%
+app/services.py                               33     33     12      0     0%   1-76
+app/services/__init__.py                       0      0      0      0   100%
+app/services/conversation_service.py          35     19      8      1    40%   25-51
+app/services/crm_service.py                   79      9     36     11    83%   36->38, 38->40, 40->42, 47->49, 49->51, 51->53, 72-73, 75-77, 85, 103, 111, 152, 162
+app/services/intelligence_service.py          38      1     12      1    96%   54
+app/services/lead_service.py                 138     20     48      4    87%   40, 61-63, 83-85, 102, 122-123, 141->140, 146-149, 162-165, 168, 170
+app/services/outreach_service.py              86      5     28      2    94%   53, 55, 158-160
+app/services/recommendation_service.py        14      2     12      2    85%   11, 32
+app/services/scoring_service.py               24      0      0      0   100%
+app/utils/__init__.py                          0      0      0      0   100%
+app/utils/duplicate_detection.py              15      0      8      0   100%
+app/utils/validation.py                       23      6     18      4    66%   12, 15, 16->20, 23-26
+app/workers/__init__.py                        0      0      0      0   100%
+app/workers/lead_hubspot_bridge.py           180    180     82      0     0%   2-228
+app/workers/sync_worker.py                    50     13     10      2    68%   15, 27->exit, 34->exit, 45-56
+--------------------------------------------------------------------------------------
+TOTAL                                       2511    571    606     99    73%

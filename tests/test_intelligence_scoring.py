@@ -127,7 +127,11 @@ def test_migrations(tmp_path):
     engine = make_engine(f'sqlite:///{target}')
     with engine.connect() as conn:
         version = conn.execute(text('SELECT version_num FROM alembic_version')).scalar_one()
-        assert version == '0005'
+        assert version == '0008'
+        assert conn.execute(text(
+            "SELECT COUNT(*) FROM sqlite_master "
+            "WHERE type='table' AND name='login_rate_limits'"
+        )).scalar_one() == 1
     engine.dispose()
 
 

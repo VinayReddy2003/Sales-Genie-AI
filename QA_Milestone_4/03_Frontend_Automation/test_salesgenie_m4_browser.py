@@ -155,7 +155,20 @@ def test_browser_end_to_end(page, system):
     assert drafts.json() and drafts.json()[0]['is_mock'] is True
     navigate(page, 'CRM', 'Summarize a sales conversation')
     navigate(page, 'Dashboard', 'Sales performance overview')
+    page.get_by_role('tab', name='Overview', exact=True).click()
+    expect(page.get_by_text('Lead status distribution', exact=True)).to_be_visible(timeout=30000)
+
+    page.get_by_role('tab', name='Pipeline', exact=True).click()
     expect(page.get_by_text('Cumulative lead growth', exact=True)).to_be_visible(timeout=30000)
+    expect(page.get_by_text('Kanban sales pipeline', exact=True)).to_be_visible(timeout=30000)
+
+    page.get_by_role('tab', name='AI & Activity', exact=True).click()
+    expect(page.get_by_text('Lead prioritization', exact=True)).to_be_visible(timeout=30000)
+
+    page.get_by_role('tab', name='Lead Details', exact=True).click()
+    expect(page.get_by_role('button', name='Download displayed lead overview (CSV)', exact=True)).to_be_visible(timeout=30000)
+
+    page.get_by_role('tab', name='Overview', exact=True).click()
     page.screenshot(path=str(REPORT/'Browser_Dashboard.png'), full_page=True)
 
 
@@ -164,7 +177,7 @@ def test_logout_and_protected_page(page, system):
     page.get_by_test_id('stSidebar').get_by_text('Dashboard', exact=True).click()
     expect(page.get_by_text('SalesGenie AI · Sales Dashboard', exact=True)).to_be_visible(timeout=30000)
     protected_url = page.url
-    page.get_by_role('button', name='Log out', exact=True).click()
+    page.get_by_role('button', name='Sign Out', exact=True).click()
     expect(page.get_by_text('Welcome back', exact=True)).to_be_visible(timeout=30000)
     page.goto(protected_url)
     expect(page.get_by_text('Welcome back', exact=True)).to_be_visible(timeout=30000)

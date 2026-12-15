@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.database import get_db
+from app.auth import require_admin
 from app.models.sales_interaction import CRMActivity, SalesInteraction
 from app.models.crm_sync_log import CRMSyncLog
 from app.schemas.crm import CRMProvider
@@ -129,7 +130,7 @@ def list_activities(lead_id: int, db: Session = Depends(get_db)):
              .order_by(CRMActivity.activity_id.desc()).limit(100)).all()
 
 
-@router.post('/api/crm/activities/{activity_id}/sync/{provider}')
+@router.post('/api/crm/activities/{activity_id}/sync/{provider}', dependencies=[Depends(require_admin)])
 def sync_activity(activity_id: int, provider: CRMProvider, body: ActivitySyncRequest,
                   x_crm_admin_key: str | None = Header(None), db: Session = Depends(get_db)):
     entry = db.get(CRMActivity, activity_id)
@@ -187,7 +188,7 @@ def deal_stages():
             'note': 'These mappings update Salesforce Lead.Status or HubSpot Contact.lifecyclestage; they do NOT update Salesforce Opportunities or HubSpot Deals. Verify allowed values before live use.'}
 
 
-@router.post('/api/crm/deal-stages/{lead_id}/sync/{provider}')
+@router.post('/api/crm/deal-stages/{lead_id}/sync/{provider}', dependencies=[Depends(require_admin)])
 def sync_stage(lead_id: int, provider: CRMProvider, body: StageSyncRequest,
                 x_crm_admin_key: str | None = Header(None), db: Session = Depends(get_db)):
     lead = lead_service.retrieve(db, lead_id)

@@ -10,6 +10,8 @@ from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
 from app.api.hubspot_routes import router as hubspot_router
 from app.config import get_settings
+from app.access_management import router as access_router
+from app.google_auth import router as google_router
 from app.routers import leads, intelligence, outreach, scoring, crm, module5
 
 @asynccontextmanager
@@ -55,6 +57,8 @@ def create_app():
     app.include_router(module5.router, dependencies=[Depends(require_user)])
     app.include_router(hubspot_router, dependencies=[Depends(local_hubspot_disabled)])
     app.include_router(auth_router)
+    app.include_router(access_router)
+    app.include_router(google_router)
 
     # Health endpoint
     @app.get("/health", tags=["System"])

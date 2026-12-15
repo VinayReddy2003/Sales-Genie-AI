@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select
 from app.config import Settings, get_settings
 from app.database import get_db
+from app.auth import require_admin
 from app.models.crm_sync_log import CRMSyncLog
 from app.schemas.crm import CRMMappingInfo, CRMPreview, CRMProvider, CRMSyncRequest, CRMSyncResult
 from app.services import crm_service, lead_service
@@ -35,7 +36,7 @@ def preview(provider: CRMProvider, lead_id: int, db: Session = Depends(get_db)):
     return crm_service.build_preview(provider, lead)
 
 
-@router.post('/sync/{provider}/{lead_id}', response_model=CRMSyncResult)
+@router.post('/sync/{provider}/{lead_id}', response_model=CRMSyncResult, dependencies=[Depends(require_admin)])
 def sync(provider: CRMProvider, lead_id: int, request: CRMSyncRequest,
          x_crm_admin_key: str | None = Header(default=None),
          db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
@@ -63,7 +64,7 @@ def sync(provider: CRMProvider, lead_id: int, request: CRMSyncRequest,
                          message='CRM confirmed the record write. Salesforce creates; HubSpot upserts.')
 
 
-@router.get('/logs/{lead_id}')
+@router.get('/logs/{lead_id}', dependencies=[Depends(require_admin)])
 def logs(lead_id: int, x_crm_admin_key: str | None = Header(default=None),
          db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
     _require_admin(settings, x_crm_admin_key)

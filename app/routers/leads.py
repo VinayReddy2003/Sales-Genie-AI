@@ -2,6 +2,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 from app.database import get_db
+from app.auth import require_admin
 from app.schemas.lead import LeadCreate, LeadUpdate, LeadRead, LeadPage, ImportReport, LeadStatus
 from app.services import lead_service as svc
 from app.config import get_settings
@@ -42,7 +43,7 @@ def edit_lead(lead_id: int, body: LeadUpdate, db: Session = Depends(get_db)):
     return svc.update(db, lead_id, body)
 
 
-@router.delete('/{lead_id}', status_code=204)
+@router.delete('/{lead_id}', status_code=204, dependencies=[Depends(require_admin)])
 def delete_lead(lead_id: int, db: Session = Depends(get_db)):
     svc.delete(db, lead_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

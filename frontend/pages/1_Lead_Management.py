@@ -1,21 +1,30 @@
 """Module 1: Prospect management and resilient CSV import."""
 import pandas as pd
 import streamlit as st
-from frontend.components.api import call, ApiError
+from frontend.components.api import call, ApiError, paginated_leads
 from frontend.components.style import hero
+
+is_admin = st.session_state.get("salesgenie_user_role") == "admin"
+
+if not is_admin:
+    st.session_state.pop("confirm_delete_id", None)
+
 
 hero('Lead Management', 'Create, organize, and qualify the prospect records that power SalesGenie AI.')
 try:
-    response = call('GET', '/api/leads', params={'page_size': 100})
+    summary = call('GET', '/api/analytics/summary')
 except ApiError as exc:
     st.error(str(exc))
     st.stop()
-leads = response['items']
 
 k1, k2, k3 = st.columns(3)
-k1.metric('Total prospects', response['total'])
-k2.metric('Active leads', sum(l['is_active'] for l in leads))
-k3.metric('Qualified / Converted', sum(l['lead_status'] in ('Qualified', 'Converted') for l in leads))
+k1.metric('Total prospects', summary['total_leads'])
+k2.metric('Active leads', summary['active_leads'])
+k3.metric(
+    'Qualified / Converted',
+    summary['qualified_leads'] + summary['converted_leads']
+)
+st.caption('Statistics cover all stored prospects.')
 
 tab_list, tab_new, tab_import = st.tabs(['Prospect directory', 'Add lead', 'CSV import'])
 with tab_list:
@@ -23,15 +32,28 @@ with tab_list:
     c1, c2, c3 = st.columns([2, 1, 1])
     query = c1.text_input('Search by company, contact, or email', placeholder='Search prospects…')
     status_filter = c2.selectbox('Lifecycle stage', ['All', 'New', 'Contacted', 'Qualified', 'Converted'])
-    industries = sorted({l['industry'] for l in leads if l['industry']})
-    industry_filter = c3.selectbox('Industry', ['All'] + industries)
-    params = {'search': query or None, 'lead_status': None if status_filter == 'All' else status_filter,
-              'industry': None if industry_filter == 'All' else industry_filter, 'page_size': 100}
+    industry_filter = c3.text_input(
+        "Industry", placeholder="All industries"
+    )
+
     try:
-        filtered = call('GET', '/api/leads', params={k: v for k, v in params.items() if v is not None})['items']
+        result = paginated_leads(
+            "directory",
+            search=query,
+            lead_status=None if status_filter == "All" else status_filter,
+            industry=industry_filter.strip() or None
+        )
+        filtered = result["items"]
     except ApiError as exc:
         st.error(str(exc))
         st.stop()
+
+    if st.session_state.get("directory_pick") not in [
+        lead["lead_id"] for lead in filtered
+    ]:
+        st.session_state.pop("directory_pick", None)
+        st.session_state.pop("confirm_delete_id", None)
+
     if filtered:
         frame = pd.DataFrame(filtered)[['lead_id', 'company_name', 'contact_name', 'industry', 'email', 'lead_status', 'engagement_score']]
         frame.columns = ['ID', 'Company', 'Contact', 'Industry', 'Email', 'Stage', 'Engagement']
@@ -51,18 +73,19 @@ with tab_list:
                 st.write(f"**Source:** {lead['source'] or 'Not supplied'}")
                 st.write(f"**Size:** {lead['company_size'] or 'Not supplied'}")
                 st.write(f"**Notes:** {lead['notes'] or 'None'}")
-                if st.button('Delete this lead', type='secondary', key=f'delete_{chosen_id}'):
-                    st.session_state.confirm_delete_id = chosen_id
-                if st.session_state.get('confirm_delete_id') == chosen_id:
-                    st.warning('This also removes saved analysis, scores, and drafts.')
-                    if st.button('Confirm permanent deletion', type='primary'):
-                        try:
-                            call('DELETE', f'/api/leads/{chosen_id}')
-                            st.session_state.pop('confirm_delete_id', None)
-                            st.success('Lead deleted.')
-                            st.rerun()
-                        except ApiError as exc:
-                            st.error(str(exc))
+                if is_admin:
+                    if st.button('Delete this lead', type='secondary', key=f'delete_{chosen_id}'):
+                        st.session_state.confirm_delete_id = chosen_id
+                    if st.session_state.get('confirm_delete_id') == chosen_id:
+                        st.warning('This also removes saved analysis, scores, and drafts.')
+                        if st.button('Confirm permanent deletion', type='primary'):
+                            try:
+                                call('DELETE', f'/api/leads/{chosen_id}')
+                                st.session_state.pop('confirm_delete_id', None)
+                                st.success('Lead deleted.')
+                                st.rerun()
+                            except ApiError as exc:
+                                st.error(str(exc))
             with edit:
                 with st.form(f'edit_{chosen_id}'):
                     a, b = st.columns(2)
