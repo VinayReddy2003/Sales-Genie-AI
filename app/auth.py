@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError, InvalidHashError
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy import select, delete
@@ -25,6 +25,29 @@ bearer = HTTPBearer(auto_error=False)
 passwords = PasswordHasher()
 DUMMY_HASH = passwords.hash(secrets.token_urlsafe(32))
 TTL = 3600
+SESSION_COOKIE = 'salesgenie_session'
+
+
+def set_session_cookie(response: Response, token: str, request: Request):
+    response.set_cookie(
+        key=SESSION_COOKIE,
+        value=token,
+        max_age=TTL,
+        httponly=True,
+        secure=request.url.scheme == 'https',
+        samesite='lax',
+        path='/',
+    )
+
+
+def clear_session_cookie(response: Response, request: Request):
+    response.delete_cookie(
+        key=SESSION_COOKIE,
+        path='/',
+        secure=request.url.scheme == 'https',
+        httponly=True,
+        samesite='lax',
+    )
 
 def signing_key():
     key = os.environ.get('SALESGENIE_JWT_SECRET', '')
@@ -44,11 +67,22 @@ class Identity:
     user: AuthUser
     jti: str
 
-def identity(credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)):
-    if credentials is None:
+def identity(
+    request: Request,
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    db: Session = Depends(get_db),
+):
+    # Prefer an explicitly supplied Bearer token. Never silently fall back
+    # to a browser cookie when a supplied Bearer token is invalid.
+    token = (
+        credentials.credentials
+        if credentials is not None
+        else request.cookies.get(SESSION_COOKIE)
+    )
+    if not token:
         raise unauthorized()
     try:
-        claims = jwt.decode(credentials.credentials, signing_key(), algorithms=['HS256'],
+        claims = jwt.decode(token, signing_key(), algorithms=['HS256'],
             issuer='salesgenie-local', audience='salesgenie-api',
             options={'require': ['sub', 'jti', 'iat', 'exp']})
         user_id = int(claims['sub'])
@@ -121,6 +155,50 @@ def login(
     return create_session(db, user)
 
 
+@router.post('/login/browser')
+def browser_login(
+    body: LoginRequest,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    """Authenticate the Streamlit browser without returning a JWT to it."""
+    username = body.username.strip().lower()
+    password = body.password.get_secret_value()
+
+    cleanup_expired_attempts(db)
+    reservation = reserve_login_attempt(db, request, username)
+
+    if len(password) > 256:
+        raise unauthorized()
+
+    user = db.scalar(
+        select(AuthUser).where(AuthUser.username == username)
+    )
+
+    try:
+        valid = passwords.verify(
+            user.password_hash if user else DUMMY_HASH,
+            password,
+        )
+    except (VerificationError, InvalidHashError):
+        valid = False
+
+    if not valid or not user or not user.active:
+        raise unauthorized()
+
+    clear_successful_attempt(db, reservation)
+
+    session_data = create_session(db, user)
+    set_session_cookie(response, session_data['access_token'], request)
+
+    # Deliberately do not return the JWT in the response body.
+    return {
+        'username': user.username,
+        'role': user.role,
+    }
+
+
 def create_session(db: Session, user: AuthUser):
     if not user.active:
         raise unauthorized()
@@ -161,7 +239,13 @@ def me(
     return profile
 
 @router.post('/logout')
-def logout(who: Identity = Depends(identity), db: Session = Depends(get_db)):
+def logout(
+    request: Request,
+    response: Response,
+    who: Identity = Depends(identity),
+    db: Session = Depends(get_db),
+):
     db.execute(delete(AuthSession).where(AuthSession.jti == who.jti))
     db.commit()
+    clear_session_cookie(response, request)
     return {'status': 'signed out'}

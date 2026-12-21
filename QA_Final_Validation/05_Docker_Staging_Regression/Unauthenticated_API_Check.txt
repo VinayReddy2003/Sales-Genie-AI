@@ -1,0 +1,8 @@
+PASS | GET /health                      | HTTP 200 | Expected [200]
+PASS | GET /openapi.json                | HTTP 200 | Expected [200]
+PASS | GET /api/auth/me                 | HTTP 401 | Expected [401, 403]
+PASS | GET /api/leads                   | HTTP 401 | Expected [401, 403]
+PASS | GET /api/analytics/summary       | HTTP 401 | Expected [401, 403]
+PASS | GET /api/access/requests         | HTTP 401 | Expected [401, 403]
+
+Checks passed: 6/6

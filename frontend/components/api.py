@@ -9,6 +9,11 @@ API_URL = os.getenv(
     'http://127.0.0.1:8000'
 ).rstrip('/')
 
+BROWSER_API_URL = os.getenv(
+    'SALES_BROWSER_API_URL',
+    'http://localhost:8000'
+).rstrip('/')
+
 
 class ApiError(Exception):
     def __init__(self, message, status_code=None, retry_after=None):
@@ -17,8 +22,18 @@ class ApiError(Exception):
         self.retry_after = retry_after
 
 
-def auth_headers():
+def get_session_token():
     token = st.session_state.get('salesgenie_token')
+    if token:
+        return token
+    try:
+        return st.context.cookies.get('salesgenie_session')
+    except Exception:
+        return None
+
+
+def auth_headers():
+    token = get_session_token()
     return {'Authorization': f'Bearer {token}'} if token else {}
 
 

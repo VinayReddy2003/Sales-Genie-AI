@@ -1,0 +1,8 @@
+{
+  "iterations": 100,
+  "average_ms": 1.7267,
+  "median_ms": 1.6829,
+  "p95_ms": 1.9629,
+  "minimum_ms": 1.64,
+  "maximum_ms": 2.3394
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "tone": "Professional",
+    "goal": "Introduction",
+    "length": "Short",
+    "words": 56,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Introduction",
+    "length": "Medium",
+    "words": 128,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Introduction",
+    "length": "Long",
+    "words": 261,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Discovery call",
+    "length": "Short",
+    "words": 50,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Discovery call",
+    "length": "Medium",
+    "words": 122,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Discovery call",
+    "length": "Long",
+    "words": 255,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Follow-up",
+    "length": "Short",
+    "words": 49,
+    "within_prompt_word_range": false,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Follow-up",
+    "length": "Medium",
+    "words": 121,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Follow-up",
+    "length": "Long",
+    "words": 254,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Meeting request",
+    "length": "Short",
+    "words": 52,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Meeting request",
+    "length": "Medium",
+    "words": 124,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Meeting request",
+    "length": "Long",
+    "words": 257,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Re-engagement",
+    "length": "Short",
+    "words": 58,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Re-engagement",
+    "length": "Medium",
+    "words": 130,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Professional",
+    "goal": "Re-engagement",
+    "length": "Long",
+    "words": 263,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Introduction",
+    "length": "Short",
+    "words": 63,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am reaching out to introduce our team and learn more about the priorities at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Introduction",
+    "length": "Medium",
+    "words": 135,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am reaching out to introduce our team and learn more about the priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Introduction",
+    "length": "Long",
+    "words": 268,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am reaching out to introduce our team and learn more about the priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Discovery call",
+    "length": "Short",
+    "words": 57,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I would welcome a chance to understand the current priorities at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Discovery call",
+    "length": "Medium",
+    "words": 129,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I would welcome a chance to understand the current priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Discovery call",
+    "length": "Long",
+    "words": 262,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I would welcome a chance to understand the current priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Follow-up",
+    "length": "Short",
+    "words": 56,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I wanted to follow up regarding our earlier outreach to Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Follow-up",
+    "length": "Medium",
+    "words": 128,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I wanted to follow up regarding our earlier outreach to Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Follow-up",
+    "length": "Long",
+    "words": 261,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I wanted to follow up regarding our earlier outreach to Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Meeting request",
+    "length": "Short",
+    "words": 59,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am reaching out to ask whether a brief conversation would be useful for your team at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Meeting request",
+    "length": "Medium",
+    "words": 131,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am reaching out to ask whether a brief conversation would be useful for your team at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Meeting request",
+    "length": "Long",
+    "words": 264,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am reaching out to ask whether a brief conversation would be useful for your team at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Re-engagement",
+    "length": "Short",
+    "words": 65,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am checking in to see whether it may be a useful time to reconnect with Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Re-engagement",
+    "length": "Medium",
+    "words": 137,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am checking in to see whether it may be a useful time to reconnect with Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Friendly",
+    "goal": "Re-engagement",
+    "length": "Long",
+    "words": 270,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI hope your week is going well! I am checking in to see whether it may be a useful time to reconnect with Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Introduction",
+    "length": "Short",
+    "words": 56,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Introduction",
+    "length": "Medium",
+    "words": 128,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Introduction",
+    "length": "Long",
+    "words": 261,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Discovery call",
+    "length": "Short",
+    "words": 50,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Discovery call",
+    "length": "Medium",
+    "words": 122,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Discovery call",
+    "length": "Long",
+    "words": 255,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Follow-up",
+    "length": "Short",
+    "words": 49,
+    "within_prompt_word_range": false,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Follow-up",
+    "length": "Medium",
+    "words": 121,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Follow-up",
+    "length": "Long",
+    "words": 254,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Meeting request",
+    "length": "Short",
+    "words": 52,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Meeting request",
+    "length": "Medium",
+    "words": 124,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Meeting request",
+    "length": "Long",
+    "words": 257,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Re-engagement",
+    "length": "Short",
+    "words": 58,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Re-engagement",
+    "length": "Medium",
+    "words": 130,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Concise",
+    "goal": "Re-engagement",
+    "length": "Long",
+    "words": 263,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Introduction",
+    "length": "Short",
+    "words": 70,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Introduction",
+    "length": "Medium",
+    "words": 142,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Introduction",
+    "length": "Long",
+    "words": 275,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "An introduction from our team | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to introduce our team and learn more about the priorities at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you be open to a brief introduction to learn whether a conversation would be useful?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Discovery call",
+    "length": "Short",
+    "words": 64,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Discovery call",
+    "length": "Medium",
+    "words": 136,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Discovery call",
+    "length": "Long",
+    "words": 269,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Exploring your priorities | Example Retail",
+    "body": "Hello Alex,\n\nI would welcome a chance to understand the current priorities at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would a short discovery call be useful to learn more about your current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Follow-up",
+    "length": "Short",
+    "words": 63,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Follow-up",
+    "length": "Medium",
+    "words": 135,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Follow-up",
+    "length": "Long",
+    "words": 268,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Following up on our introduction | Example Retail",
+    "body": "Hello Alex,\n\nI wanted to follow up regarding our earlier outreach to Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would it be helpful to pick up the conversation and discuss any current priorities?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Meeting request",
+    "length": "Short",
+    "words": 66,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Meeting request",
+    "length": "Medium",
+    "words": 138,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Meeting request",
+    "length": "Long",
+    "words": 271,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "A short meeting to connect | Example Retail",
+    "body": "Hello Alex,\n\nI am reaching out to ask whether a brief conversation would be useful for your team at Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would you have 15 minutes for a brief introductory meeting?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Re-engagement",
+    "length": "Short",
+    "words": 72,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit. I would like to learn whether a conversation could be useful, without making assumptions about your needs.\n\nWould this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Re-engagement",
+    "length": "Medium",
+    "words": 144,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions. Our aim would be to understand the challenges and goals that matter most to your team, not to suggest a solution before knowing what would be relevant. It could be helpful to hear how you currently approach the work involved, which improvements are most important, and what a successful outcome would look like.\n\nIf these topics are relevant, we can make a follow-up conversation focused and practical. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  },
+  {
+    "tone": "Persuasive",
+    "goal": "Re-engagement",
+    "length": "Long",
+    "words": 277,
+    "within_prompt_word_range": true,
+    "status": "PASS",
+    "subject": "Checking back in | Example Retail",
+    "body": "Hello Alex,\n\nI am checking in to see whether it may be a useful time to reconnect with Example Retail. A focused discussion could help us quickly establish whether there is a meaningful fit.\n\nI understand your organization is listed in the Retail sector; I would value learning about your specific goals rather than making assumptions.\n\nRather than assume your team is facing any specific problem, I would like to understand the priorities you are working toward and whether there might be a useful reason to talk. Teams in different organizations can have very different processes, constraints, and goals, so it is important to start with your perspective.\n\nA short discussion could cover which business workflows currently take the most time, where visibility or coordination might be helpful, and which outcomes you would consider meaningful. If there are relevant areas, we can follow up with ideas tailored to what you actually share. If there is no fit, we can keep the conversation brief and leave it there.\n\nWe would also be interested in understanding the right timing and who should be involved in any further discussion. There is no need to prepare anything formal; a high-level conversation would be a useful starting point. Based on what we learn, we could decide together whether to schedule a more detailed conversation and which questions would be worth exploring.\n\nI would appreciate the chance to learn what is important to your team, and I want to respect your time by keeping any next step relevant to your actual priorities. Would this be a suitable time to reconnect, or would you prefer that I check in later?\n\nBest regards,\nSales Team"
+  }
+]

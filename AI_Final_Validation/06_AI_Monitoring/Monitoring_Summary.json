@@ -1,0 +1,11 @@
+{
+  "total_cases": 16,
+  "passed": 16,
+  "failed": 0,
+  "warning_logs_captured": 7,
+  "average_validation_latency_ms": 3.438,
+  "real_provider_called": false,
+  "working_database_modified": false,
+  "application_source_modified": false,
+  "persistent_monitoring_added": false
+}

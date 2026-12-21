@@ -1,0 +1,84 @@
+........................................................................ [ 66%]
+.....................................                                    [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                        Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------
+app/__init__.py                                 0      0      0      0   100%
+app/access_management.py                       58      4     10      2    91%   108-109, 152-153
+app/api/__init__.py                             0      0      0      0   100%
+app/api/hubspot_routes.py                     106     68     40      1    27%   19-20, 23-24, 27->exit, 31-37, 39-46, 53-71, 84-99, 107-114, 118-121, 125-127, 131-136, 140-143
+app/auth.py                                   127      5     24      5    93%   55, 91, 134, 173, 204
+app/auth_models.py                             42      0      0      0   100%
+app/auth_rate_limit.py                         69      3     10      1    92%   28-31
+app/auth_seed.py                               23     23      6      0     0%   2-25
+app/config.py                                  37      0      0      0   100%
+app/database.py                                27      3      4      2    84%   15->17, 18->25, 30, 37-38
+app/google_auth.py                            140     13     28      5    89%   63, 238-239, 260-261, 278-279, 286-287, 352-353, 371-372
+app/integrations/__init__.py                    0      0      0      0   100%
+app/integrations/hubspot/__init__.py            0      0      0      0   100%
+app/integrations/hubspot/client.py             65     50     16      0    19%   9-11, 17, 20-76, 79, 82-96, 99-109, 116, 123-152, 155-164
+app/integrations/hubspot/config.py             35      5      8      0    70%   35-39
+app/integrations/hubspot/mapper.py             21     16     16      0    14%   10-19, 22-27
+app/integrations/hubspot/models.py             64      3     10      4    91%   8->exit, 61->69, 64-66, 68->exit, 73->exit
+app/integrations/hubspot/oauth.py              52     35     24      4    28%   11->exit, 12->exit, 13->exit, 14->exit, 17-21, 24-26, 29-32, 35-48, 52-61
+app/integrations/hubspot/sync_service.py       78     65     38      0    11%   9-15, 19, 26-38, 42-64, 68-74, 78-91, 95-99, 103
+app/integrations/hubspot/webhooks.py           25     20      8      0    15%   8-22, 25-30
+app/main.py                                    45      4      0      0    91%   66, 76-98
+app/ml/__init__.py                              0      0      0      0   100%
+app/ml/evaluate.py                             14     10      4      0    22%   8-18
+app/ml/predict.py                              29     18      8      0    30%   14-16, 20-44
+app/ml/preprocessing.py                         6      1      0      0    83%   10
+app/ml/train.py                                46     46      6      0     0%   2-66
+app/models/__init__.py                          5      0      0      0   100%
+app/models/company_insight.py                  22      0      0      0   100%
+app/models/crm_sync_log.py                     15      0      0      0   100%
+app/models/lead.py                             27      0      0      0   100%
+app/models/lead_score.py                       23      0      0      0   100%
+app/models/outreach_campaign.py                20      0      0      0   100%
+app/models/sales_interaction.py                25      1      0      0    96%   9
+app/response_metrics.py                        38      4      6      0    91%   23-26
+app/routers/__init__.py                         0      0      0      0   100%
+app/routers/analytics.py                       47     11      6      1    74%   36, 78, 87-111
+app/routers/crm.py                             51      1     10      1    97%   55
+app/routers/intelligence.py                    17      6      2      0    58%   13, 18-22
+app/routers/leads.py                           33      6      4      0    73%   28-33
+app/routers/module5.py                        160    123     48      0    18%   22-24, 28-30, 34, 42-48, 52-73, 78-93, 98-101, 107-110, 116-123, 128-129, 136-174, 187, 194-219
+app/routers/outreach.py                        14      3      0      0    79%   13, 18-19
+app/routers/scoring.py                         21      7      2      0    61%   14, 19, 24-28
+app/schemas.py                                 41     41      0      0     0%   1-44
+app/schemas/__init__.py                         0      0      0      0   100%
+app/schemas/crm.py                             40      0      0      0   100%
+app/schemas/intelligence.py                    22      0      0      0   100%
+app/schemas/lead.py                            97      4      8      3    93%   39, 72, 77, 97
+app/schemas/module5.py                         42      0      0      0   100%
+app/schemas/outreach.py                        21      0      0      0   100%
+app/schemas/scoring.py                         25      0      0      0   100%
+app/services.py                                33     33     12      0     0%   1-76
+app/services/__init__.py                        0      0      0      0   100%
+app/services/conversation_service.py           38      2     10      3    90%   24->73, 61, 67
+app/services/crm_service.py                    79      9     36     11    83%   36->38, 38->40, 40->42, 47->49, 49->51, 51->53, 72-73, 75-77, 85, 103, 111, 152, 162
+app/services/intelligence_service.py           38     31     12      0    14%   23-36, 40-73, 77
+app/services/lead_service.py                  138     82     48      8    38%   27-32, 36, 38, 40, 49, 56, 61-63, 73, 78, 83-85, 97-171
+app/services/outreach_service.py               86     69     28      0    15%   32-87, 91-163, 167-176, 180
+app/services/recommendation_service.py         16     15     14      0     3%   5-42
+app/services/scoring_service.py                24     16      0      0    33%   10-24, 28-41, 45
+app/utils/__init__.py                           0      0      0      0   100%
+app/utils/duplicate_detection.py               15      1      8      1    91%   17
+app/utils/validation.py                        23     20     18      0     7%   9-28
+app/workers/__init__.py                         0      0      0      0   100%
+app/workers/lead_hubspot_bridge.py            180    180     82      0     0%   2-228
+app/workers/sync_worker.py                     50     35     10      0    25%   15, 20-42, 45-56
+frontend/components/__init__.py                 0      0      0      0   100%
+frontend/components/api.py                    107     70     24      1    34%   26-32, 36-37, 77-84, 96, 105-168, 172-211, 215-228
+frontend/components/crm_state.py               15     15      8      0     0%   3-38
+frontend/components/google_signin.py           34     34     14      0     0%   1-82
+frontend/components/hubspot_live_panel.py     156    156     52      0     0%   2-197
+frontend/components/session_auth.py            95     95     22      0     0%   1-212
+frontend/components/style.py                    6      6      0      0     0%   1-79
+frontend/components/theme_switch.py             3      3      0      0     0%   2-6
+---------------------------------------------------------------------------------------
+TOTAL                                        3051   1471    744     53    46%
+Coverage HTML written to dir QA_Final_Validation/03_Security_Testing/htmlcov
+109 passed in 16.46s

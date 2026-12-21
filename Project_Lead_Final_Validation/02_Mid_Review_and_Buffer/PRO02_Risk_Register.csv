@@ -1,0 +1,8 @@
+Risk ID,Risk,Priority,Proposed Owner,Mitigation
+R01,Branch divergence,High,All technical owners,Review differences before merging
+R02,Reported backend changes require source verification,High,Varun / Vinay,Check implementation and run targeted tests
+R03,Container vulnerability findings,High,Jayanth,Update affected dependencies and rescan
+R04,CI/CD activation pending verification,Medium,Jayanth / Repository owner,Review and activate approved workflow
+R05,CRM lead selection usability,Medium,Vaishnavi / Varun,Improve selection and retest
+R06,Fresh-clone setup consistency,High,Jayanth / All,Verify Windows and macOS instructions
+R07,Independent UAT and final approval,High,Rani / Vinay,Collect participant feedback and sign-off

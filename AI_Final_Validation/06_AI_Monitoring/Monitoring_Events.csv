@@ -1,0 +1,17 @@
+timestamp_utc,module,scenario,latency_ms,status,detail,warning
+2026-12-18T20:04:50.426029+00:00,Outreach,Successful response,29.5011,PASS,simulated-provider,
+2026-12-18T20:04:50.430913+00:00,Outreach,Connection failure,4.8171,PASS,local-template,LLM request unavailable; local template used: ConnectError
+2026-12-18T20:04:50.435590+00:00,Outreach,Request timeout,4.6447,PASS,local-template,LLM request unavailable; local template used: ReadTimeout
+2026-12-18T20:04:50.440541+00:00,Outreach,HTTP 429,4.9275,PASS,local-template,"LLM request returned HTTP 429; local template used. Check API key, quota, model, and endpoint."
+2026-12-18T20:04:50.445277+00:00,Outreach,HTTP 503,4.7139,PASS,local-template,"LLM request returned HTTP 503; local template used. Check API key, quota, model, and endpoint."
+2026-12-18T20:04:50.449896+00:00,Outreach,Malformed response,4.5994,PASS,local-template,LLM request unavailable; local template used: JSONDecodeError
+2026-12-18T20:04:50.450128+00:00,ML,Missing model,0.208,PASS,heuristic_not_ml; estimate=0.395,
+2026-12-18T20:04:50.450362+00:00,ML,Model loading error,0.2054,PASS,heuristic_not_ml; estimate=0.395,ML prediction unavailable; heuristic fallback used: OSError
+2026-12-18T20:04:50.450610+00:00,ML,Invalid model artifact,0.231,PASS,heuristic_not_ml; estimate=0.395,ML prediction unavailable; heuristic fallback used: ValueError
+2026-12-18T20:04:50.450654+00:00,Metrics,Bounded sample storage,0.026,PASS,"{""sample_count"": 3, ""sample_limit"": 3, ""average_ms"": 3.0, ""p95_ms"": 4}",
+2026-12-18T20:04:50.450694+00:00,Metrics,Metrics reset,0.019,PASS,"{""sample_count"": 0, ""sample_limit"": 3, ""average_ms"": null, ""p95_ms"": null}",
+2026-12-18T20:04:50.451146+00:00,Middleware,/api/leads HTTP 200,0.4419,PASS,"{""sample_count"": 1, ""sample_limit"": 1000, ""average_ms"": 0.003, ""p95_ms"": 0.003}",
+2026-12-18T20:04:50.451349+00:00,Middleware,/api/leads HTTP 500,0.1953,PASS,"{""sample_count"": 0, ""sample_limit"": 1000, ""average_ms"": null, ""p95_ms"": null}",
+2026-12-18T20:04:50.451523+00:00,Middleware,/api/auth/login HTTP 200,0.1667,PASS,"{""sample_count"": 0, ""sample_limit"": 1000, ""average_ms"": null, ""p95_ms"": null}",
+2026-12-18T20:04:50.451683+00:00,Middleware,/api/analytics/response-time HTTP 200,0.1541,PASS,"{""sample_count"": 0, ""sample_limit"": 1000, ""average_ms"": null, ""p95_ms"": null}",
+2026-12-18T20:04:50.451845+00:00,Middleware,/health HTTP 200,0.1561,PASS,"{""sample_count"": 0, ""sample_limit"": 1000, ""average_ms"": null, ""p95_ms"": null}",

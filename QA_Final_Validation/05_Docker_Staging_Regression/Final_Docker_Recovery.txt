@@ -1,0 +1,46 @@
+===== SAFETY VERIFICATION =====
+PASS: Only QA-05 containers selected.
+Normal application before: {'http://localhost:8000/health': True, 'http://localhost:8501/_stcore/health': True}
+
+===== BEFORE SHUTDOWN =====
+leads Records: 101
+company_insights Records: 105
+lead_scores Records: 107
+outreach_campaigns Records: 66
+crm_activities Records: 51
+sales_interactions Records: 41
+crm_sync_logs Records: 2
+
+===== CONTROLLED QA SHUTDOWN =====
+salesgenie-qa05-frontend-1
+salesgenie-qa05-backend-1
+salesgenie-qa05-postgres-1
+salesgenie-qa05-frontend-1 Status=exited ExitCode=0 OOMKilled=false
+salesgenie-qa05-backend-1 Status=exited ExitCode=137 OOMKilled=false
+salesgenie-qa05-postgres-1 Status=exited ExitCode=0 OOMKilled=false
+
+===== RECOVERY =====
+salesgenie-qa05-postgres-1
+PASS: PostgreSQL healthy.
+salesgenie-qa05-backend-1
+PASS: Healthy: http://127.0.0.1:8029/health
+salesgenie-qa05-frontend-1
+PASS: Healthy: http://127.0.0.1:8530/_stcore/health
+Recovery duration: 10.57 seconds
+
+===== DATA INTEGRITY VERIFICATION =====
+PASS | leads | Before: 101 | After: 101 | Content checksum: MATCH
+PASS | company_insights | Before: 105 | After: 105 | Content checksum: MATCH
+PASS | lead_scores | Before: 107 | After: 107 | Content checksum: MATCH
+PASS | outreach_campaigns | Before: 66 | After: 66 | Content checksum: MATCH
+PASS | crm_activities | Before: 51 | After: 51 | Content checksum: MATCH
+PASS | sales_interactions | Before: 41 | After: 41 | Content checksum: MATCH
+PASS | crm_sync_logs | Before: 2 | After: 2 | Content checksum: MATCH
+
+===== NORMAL APPLICATION VERIFICATION =====
+PASS | http://localhost:8000/health | Before: True | After: True
+PASS | http://localhost:8501/_stcore/health | Before: True | After: True
+
+===== FINAL RECOVERY RESULT =====
+Failed checks: 0
+RECOVERY: PASS

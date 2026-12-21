@@ -1,0 +1,27 @@
+===== SAFETY CHECKS =====
+PASS: Existing QA database volume available.
+===== PREVIOUS DOCKER SHUTDOWN =====
+ExitCode=137 OOMKilled=false
+===== ISOLATED CONFIGURATION =====
+PASS: Docker configuration validated.
+===== START DOCKER STAGING =====
+ Container salesgenie-qa05-postgres-1 Recreate 
+ Container salesgenie-qa05-postgres-1 Recreated 
+ Container salesgenie-qa05-backend-1 Recreate 
+ Container salesgenie-qa05-backend-1 Recreated 
+ Container salesgenie-qa05-frontend-1 Recreate 
+ Container salesgenie-qa05-frontend-1 Recreated 
+ Container salesgenie-qa05-postgres-1 Starting 
+ Container salesgenie-qa05-postgres-1 Started 
+ Container salesgenie-qa05-postgres-1 Waiting 
+ Container salesgenie-qa05-postgres-1 Healthy 
+ Container salesgenie-qa05-backend-1 Starting 
+ Container salesgenie-qa05-backend-1 Started 
+ Container salesgenie-qa05-frontend-1 Starting 
+ Container salesgenie-qa05-frontend-1 Started 
+NAME                         IMAGE                      COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+salesgenie-qa05-backend-1    salesgenie-qa05-backend    "sh -c 'alembic upgr…"   backend    6 seconds ago   Up Less than a second    127.0.0.1:8029->8000/tcp
+salesgenie-qa05-frontend-1   salesgenie-qa05-frontend   "python -m streamlit…"   frontend   6 seconds ago   Up Less than a second    127.0.0.1:8530->8501/tcp
+salesgenie-qa05-postgres-1   postgres:16-alpine         "docker-entrypoint.s…"   postgres   6 seconds ago   Up 5 seconds (healthy)   5432/tcp
+===== DOCKER BACKEND HEALTH =====
+curl: (52) Empty reply from server

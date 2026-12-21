@@ -1,5 +1,6 @@
 import streamlit as st
-from frontend.components.api import call, ApiError
+from frontend.components.api import call, ApiError, get_session_token
+from frontend.components.browser_login import render_browser_login
 from frontend.components.style import hero
 from frontend.components.google_signin import (
     render_google_signin,
@@ -25,45 +26,12 @@ def login_page():
         st.subheader('Welcome back')
         st.caption('Sign in to your sales workspace')
         handle_google_signin()
-        with st.form('salesgenie_login', clear_on_submit=True):
-            username = st.text_input('Username', placeholder='Username')
-            password = st.text_input('Password', type='password', placeholder='Password')
-            submitted = st.form_submit_button('Sign in', type='primary', use_container_width=True)
-        if submitted:
-            if not username.strip() or not password:
-                st.warning('Enter your username and password.')
-            else:
-                try:
-                    result = call('POST', '/api/auth/login', json={'username': username, 'password': password})
-                    st.session_state['salesgenie_token'] = result['access_token']
-                    st.rerun()
-                except ApiError as exc:
-                    if str(exc).startswith('HTTP 401'):
-                        st.error('Invalid username or password.')
-                    elif exc.status_code == 429:
-                        try:
-                            seconds = int(exc.retry_after or 0)
-                        except (TypeError, ValueError):
-                            seconds = 0
-
-                        if seconds > 0:
-                            minutes = (seconds + 59) // 60
-                            unit = 'minute' if minutes == 1 else 'minutes'
-                            st.warning(
-                                'Too many login attempts. '
-                                f'Please try again in approximately {minutes} {unit}.'
-                            )
-                        else:
-                            st.warning(
-                                'Too many login attempts. Please try again later.'
-                            )
-                    else:
-                        st.error('Sign-in unavailable. Check the backend and try again.')
+        render_browser_login()
         render_google_signin()
         st.caption('Local demonstration · authenticated access')
 
 def require_login():
-    if st.session_state.get('salesgenie_token'):
+    if get_session_token():
         try:
             return call('GET', '/api/auth/me')
         except ApiError as exc:

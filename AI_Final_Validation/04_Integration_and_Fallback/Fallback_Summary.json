@@ -1,0 +1,16 @@
+{
+  "scenario": "Simulated Gemini outage",
+  "total_leads": 200,
+  "passed": 200,
+  "failed": 0,
+  "saved_drafts": 200,
+  "provider_attempts": 200,
+  "success_rate_percent": 100.0,
+  "average_ms": 5.1939,
+  "median_ms": 5.06,
+  "p95_ms": 5.4042,
+  "p99_ms": 5.7735,
+  "maximum_ms": 31.0947,
+  "real_provider_called": false,
+  "working_database_modified": false
+}

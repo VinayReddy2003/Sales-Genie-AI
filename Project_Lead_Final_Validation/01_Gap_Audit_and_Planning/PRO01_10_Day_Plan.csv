@@ -1,0 +1,11 @@
+Day,Activity,Proposed Owner,Expected Output
+41,Kickoff and gap audit,Rani / All,10-day plan
+42,Performance and database optimization,Varun / Jayanth / Vinay,Performance evidence
+43,Security and authentication review,Varun / Vinay,Security report
+44,Integration and failure handling,Varun / Vinay / Jayanth,Integration report
+45,Mid-review and blocker assessment,Rani / All,Review notes
+46,Backlog scope and UI polish,Rani / Vaishnavi / Varun,Scope decision
+47,"Implementation, deployment and retesting",Varun / Vaishnavi / Jayanth / Vinay,Implementation and retest evidence
+48,Documentation and cross-training,All five members,Knowledge-transfer log
+49,"Final regression, deployment and UAT",Vinay / Jayanth / Rani,Regression and UAT reports
+50,"Final demo, evaluation and closure",Rani / All,Closure and sign-off

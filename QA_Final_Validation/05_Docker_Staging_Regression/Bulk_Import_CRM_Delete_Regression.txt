@@ -1,0 +1,42 @@
+PASS: Isolated QA environment.
+PASS | Admin authentication | 
+PASS | Verify QA lead | HTTP 200
+
+===== BULK CSV IMPORT =====
+PASS | CSV import | HTTP 200
+PASS | Valid CSV rows inserted | Inserted=2
+PASS | Invalid CSV row rejected | Rejected=1
+PASS | Database increased by two valid records | 
+PASS | Duplicate CSV handling | HTTP 200
+PASS | Duplicate rows identified | 
+PASS | No duplicate records inserted | 
+PASS | Database count unchanged after duplicate import | 
+PASS | Missing CSV header rejected | HTTP 400
+
+===== CRM SAFETY VALIDATION =====
+PASS | salesforce field mappings | HTTP 200
+PASS | salesforce synchronization preview | HTTP 200
+PASS | salesforce dry-run synchronization | HTTP 200
+PASS | salesforce dry-run result | 
+PASS | salesforce confirmation guard | HTTP 400
+PASS | hubspot field mappings | HTTP 200
+FAIL | hubspot synchronization preview | HTTP 422
+FAIL | hubspot dry-run synchronization | HTTP 422
+FAIL | hubspot confirmation guard | HTTP 422
+PASS | No successful external CRM synchronization | 
+
+===== DELETE SYNTHETIC IMPORT RECORDS =====
+PASS | Unique imported record A | 
+PASS | Delete imported record A | HTTP 204
+PASS | Deleted record A unavailable | HTTP 404
+PASS | Unique imported record B | 
+PASS | Delete imported record B | HTTP 204
+PASS | Deleted record B unavailable | HTTP 404
+PASS | Original lead count restored | 
+PASS | Main QA test lead retained | HTTP 200
+PASS | Logout | HTTP 200
+
+===== FINAL RESULTS =====
+Passed: 27
+Failed: 3
+Total: 30

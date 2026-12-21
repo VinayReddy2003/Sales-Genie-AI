@@ -1,0 +1,2 @@
+{"detail":"Google Sign-In is not configured"}
+HTTP Status: 503

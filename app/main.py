@@ -40,7 +40,7 @@ def create_app():
         allow_origins=[
             x.strip() for x in settings.cors_origins.split(",")
         ],
-        allow_credentials=False,
+        allow_credentials=True,
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["*"]
     )

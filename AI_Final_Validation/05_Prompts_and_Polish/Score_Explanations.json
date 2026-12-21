@@ -1,0 +1,486 @@
+[
+  {
+    "scenario": "High engagement",
+    "score": 77.0,
+    "priority_band": "High",
+    "illustrative_probability": 0.6,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 20.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 80/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 2,
+        "max_points": 20,
+        "explanation": "Lead status: New"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 5,
+        "max_points": 5,
+        "explanation": "Saved company analysis exists"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Prioritize personalized introduction",
+      "recommendation_reason": "Good recorded engagement and profile completeness make a tailored first message appropriate.",
+      "recommendation_priority": "High",
+      "supporting_factors": [
+        "Lead score 77/100"
+      ],
+      "suggested_outreach_goal": "Introduction"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Qualified strong",
+    "score": 92.0,
+    "priority_band": "Critical",
+    "illustrative_probability": 0.7,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 20.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 80/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 17,
+        "max_points": 20,
+        "explanation": "Lead status: Qualified"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 5,
+        "max_points": 5,
+        "explanation": "Saved company analysis exists"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Schedule a discovery call",
+      "recommendation_reason": "The lead is qualified and merits an explicit discussion of needs and fit.",
+      "recommendation_priority": "High",
+      "supporting_factors": [
+        "Qualified stage",
+        "Lead score 92/100"
+      ],
+      "suggested_outreach_goal": "Discovery call"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Qualified low probability",
+    "score": 92.0,
+    "priority_band": "Critical",
+    "illustrative_probability": 0.3,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 20.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 80/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 17,
+        "max_points": 20,
+        "explanation": "Lead status: Qualified"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 5,
+        "max_points": 5,
+        "explanation": "Saved company analysis exists"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Reassess qualification and follow up",
+      "recommendation_reason": "The lead is qualified, but its estimated conversion probability is low.",
+      "recommendation_priority": "Medium",
+      "supporting_factors": [
+        "Qualified stage",
+        "Lead score 92/100"
+      ],
+      "suggested_outreach_goal": "Follow-up"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Contacted",
+    "score": 70.0,
+    "priority_band": "High",
+    "illustrative_probability": 0.4,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 10.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 40/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 10,
+        "max_points": 20,
+        "explanation": "Lead status: Contacted"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 0,
+        "max_points": 5,
+        "explanation": "No saved analysis yet"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Send a contextual follow-up",
+      "recommendation_reason": "The contact has already been approached; ask a concrete follow-up question.",
+      "recommendation_priority": "High",
+      "supporting_factors": [
+        "Contacted stage",
+        "Engagement 40/100"
+      ],
+      "suggested_outreach_goal": "Follow-up"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Missing channels",
+    "score": 32.0,
+    "priority_band": "Low",
+    "illustrative_probability": 0.2,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 10,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 0.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 0/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 2,
+        "max_points": 20,
+        "explanation": "Lead status: New"
+      },
+      {
+        "name": "Communication channel",
+        "points": 0,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 0,
+        "max_points": 5,
+        "explanation": "No saved analysis yet"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Request missing contact details",
+      "recommendation_reason": "The prospect has no recorded reachable email or phone channel.",
+      "recommendation_priority": "High",
+      "supporting_factors": [
+        "No email",
+        "No phone"
+      ],
+      "suggested_outreach_goal": "Introduction"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Incomplete profile",
+    "score": 37.0,
+    "priority_band": "Low",
+    "illustrative_probability": 0.2,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 0,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 10,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 5.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 20/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 2,
+        "max_points": 20,
+        "explanation": "Lead status: New"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 0,
+        "max_points": 5,
+        "explanation": "No saved analysis yet"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Complete prospect research",
+      "recommendation_reason": "Missing profile fields limit personalization and confidence in prioritization.",
+      "recommendation_priority": "Medium",
+      "supporting_factors": [
+        "Missing industry or named contact"
+      ],
+      "suggested_outreach_goal": "Introduction"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Early-stage nurturing",
+    "score": 52.0,
+    "priority_band": "Medium",
+    "illustrative_probability": 0.2,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 0.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 0/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 2,
+        "max_points": 20,
+        "explanation": "Lead status: New"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 0,
+        "max_points": 5,
+        "explanation": "No saved analysis yet"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Send a light introduction and continue nurturing",
+      "recommendation_reason": "Lead is early in its lifecycle; a low-pressure introduction is suitable.",
+      "recommendation_priority": "Medium",
+      "supporting_factors": [
+        "New or low-engagement lead"
+      ],
+      "suggested_outreach_goal": "Introduction"
+    },
+    "status": "PASS"
+  },
+  {
+    "scenario": "Converted",
+    "score": 100.0,
+    "priority_band": "Critical",
+    "illustrative_probability": 1.0,
+    "factors": [
+      {
+        "name": "Industry relevance proxy",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Industry provided; no product/market fit inferred"
+      },
+      {
+        "name": "Company size",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Size category documented"
+      },
+      {
+        "name": "Contact completeness",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Named person and email recorded"
+      },
+      {
+        "name": "Engagement",
+        "points": 25.0,
+        "max_points": 25,
+        "explanation": "Recorded engagement 100/100"
+      },
+      {
+        "name": "Lifecycle stage",
+        "points": 20,
+        "max_points": 20,
+        "explanation": "Lead status: Converted"
+      },
+      {
+        "name": "Communication channel",
+        "points": 10,
+        "max_points": 10,
+        "explanation": "Email or telephone recorded"
+      },
+      {
+        "name": "Lead intelligence available",
+        "points": 5,
+        "max_points": 5,
+        "explanation": "Saved company analysis exists"
+      }
+    ],
+    "recommendation": {
+      "recommended_action": "Review conversion and coordinate handoff",
+      "recommendation_reason": "The lifecycle stage is already Converted; no unsolicited outreach is recommended.",
+      "recommendation_priority": "Low",
+      "supporting_factors": [
+        "Converted stage"
+      ],
+      "suggested_outreach_goal": "Follow-up"
+    },
+    "status": "PASS"
+  }
+]

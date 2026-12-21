@@ -1,0 +1,47 @@
+QA-03 - Manual Security Testing
+Date: 17 December 2026
+Application baseline: 9954816
+
+SEC-M01: Unauthenticated access - PASS
+SEC-M02: Invalid login credentials - PASS
+SEC-M03: Administrator login - PASS
+SEC-M04-A: Local session persistence - FIXED AND PASS
+SEC-M04-B: Google session persistence - FIXED AND PASS
+SEC-M05: Logout security - PASS
+SEC-M06: Sales User login - PASS
+SEC-M07: Role-based UI restrictions - PASS
+SEC-M08: Backend CRM authorization - PASS
+
+Observations:
+Approved Google users can authenticate successfully.
+Sales users cannot access administrator functionality
+through the tested user interface.
+Both login methods retain sessions after browser refresh.
+Logout prevents further protected page access.
+
+Evidence:
+Manual tester-reported verification.
+Full automated regression: 273 passed in 29.10 seconds.
+Google authentication tests: 28 passed.
+
+Resolved defects:
+Local session persistence - PR #44
+Google session persistence - PR #45
+
+Manual results:
+Total: 9
+Passed: 9
+Pending: 0
+
+Backend CRM authorization evidence:
+GET /api/auth/me - Valid Google Sales User
+GET /api/crm/mappings/salesforce - Allowed
+GET /api/crm/logs/1 - Administrator access denied
+POST /api/crm/sync/salesforce/999999999 - HTTP 403
+
+Response: Administrator access required
+Dry run: true
+Confirm live: false
+
+No live CRM synchronization performed.
+Manual security checklist: 9/9 PASSED.

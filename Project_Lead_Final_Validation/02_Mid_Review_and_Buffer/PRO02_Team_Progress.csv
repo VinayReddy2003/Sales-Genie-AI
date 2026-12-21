@@ -1,0 +1,6 @@
+Member,Role,Evidence,Review Status
+Vasireddi Rani,Project Lead,"Gap list, coverage review and PRO-01",Planning published; review approval pending
+Banka Varun,Backend,BAC-01 to BAC-06 reports and API contributions,Reports submitted; verify implementation
+P. Vaishnavi,Frontend,Frontend branch and existing UI integration,Latest individual task evidence pending review
+Jayanth,Database and DevOps,DEV-01 to DEV-07 submission,Submitted; integration and retesting required
+Bandari Vinay Reddy,Quality Assurance,QA-01 to QA-06 and regression evidence,QA-led validation completed; independent UAT pending

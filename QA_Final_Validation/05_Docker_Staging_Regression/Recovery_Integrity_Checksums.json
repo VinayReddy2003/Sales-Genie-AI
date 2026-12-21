@@ -1,0 +1,70 @@
+{
+  "before": {
+    "leads": {
+      "count": 101,
+      "checksum": "d968d3f2ad70fedd2d5f504d6c5cd022"
+    },
+    "company_insights": {
+      "count": 105,
+      "checksum": "8c064f8f0080cae336b8fde8efe36a12"
+    },
+    "lead_scores": {
+      "count": 107,
+      "checksum": "28ca6f77223dc95cc965a9b9e64d6ae8"
+    },
+    "outreach_campaigns": {
+      "count": 66,
+      "checksum": "bfc0b53fb9ebe30a045043a20fa7e530"
+    },
+    "crm_activities": {
+      "count": 51,
+      "checksum": "c5b07806c7bd8130d9c5d2ad34a63a28"
+    },
+    "sales_interactions": {
+      "count": 41,
+      "checksum": "6a2ce413c094858b248d598792470679"
+    },
+    "crm_sync_logs": {
+      "count": 2,
+      "checksum": "957b062aefc644a3e4975b29c5e1a531"
+    }
+  },
+  "after": {
+    "leads": {
+      "count": 101,
+      "checksum": "d968d3f2ad70fedd2d5f504d6c5cd022"
+    },
+    "company_insights": {
+      "count": 105,
+      "checksum": "8c064f8f0080cae336b8fde8efe36a12"
+    },
+    "lead_scores": {
+      "count": 107,
+      "checksum": "28ca6f77223dc95cc965a9b9e64d6ae8"
+    },
+    "outreach_campaigns": {
+      "count": 66,
+      "checksum": "bfc0b53fb9ebe30a045043a20fa7e530"
+    },
+    "crm_activities": {
+      "count": 51,
+      "checksum": "c5b07806c7bd8130d9c5d2ad34a63a28"
+    },
+    "sales_interactions": {
+      "count": 41,
+      "checksum": "6a2ce413c094858b248d598792470679"
+    },
+    "crm_sync_logs": {
+      "count": 2,
+      "checksum": "957b062aefc644a3e4975b29c5e1a531"
+    }
+  },
+  "normal_before": {
+    "http://localhost:8000/health": true,
+    "http://localhost:8501/_stcore/health": true
+  },
+  "normal_after": {
+    "http://localhost:8000/health": true,
+    "http://localhost:8501/_stcore/health": true
+  }
+}

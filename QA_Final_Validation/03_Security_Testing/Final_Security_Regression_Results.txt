@@ -1,0 +1,213 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/vinayreddy/Desktop/SalesGenie-QA-Final/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/vinayreddy/Desktop/SalesGenie-QA-Final
+plugins: locust-2.48.0, cov-7.1.0, playwright-0.10.0, anyio-4.16.0
+collecting ... collected 122 items
+
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/leads] PASSED   [  0%]
+tests/test_auth_local.py::test_anonymous_denied[POST-/api/leads] PASSED  [  1%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/scoring/model/status] PASSED [  2%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/crm/mappings/hubspot] PASSED [  3%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/interactions?lead_id=1] PASSED [  4%]
+tests/test_auth_local.py::test_anonymous_denied[GET-/api/hubspot/status] PASSED [  4%]
+tests/test_auth_local.py::test_login_and_logout PASSED                   [  5%]
+tests/test_auth_local.py::test_sales_and_admin_permissions PASSED        [  6%]
+tests/test_auth_local.py::test_invalid_token PASSED                      [  7%]
+tests/test_auth_local.py::test_login_account_rate_limit PASSED           [  8%]
+tests/test_auth_local.py::test_successful_login_preserves_failed_attempts PASSED [  9%]
+tests/test_auth_local.py::test_unknown_username_rate_limit PASSED        [  9%]
+tests/test_auth_local.py::test_rate_limit_username_normalization PASSED  [ 10%]
+tests/test_auth_local.py::test_rate_limit_expiration PASSED              [ 11%]
+tests/test_auth_local.py::test_rate_limit_client_address PASSED          [ 12%]
+tests/test_auth_local.py::test_concurrent_login_rate_limit PASSED        [ 13%]
+tests/test_auth_local.py::test_successful_logins_do_not_exhaust_client_limit PASSED [ 13%]
+tests/test_auth_local.py::test_success_preserves_newer_attempt PASSED    [ 14%]
+tests/test_auth_local.py::test_sensitive_endpoint_permissions[DELETE-/api/leads/{lead_id}-/api/leads/1] PASSED [ 15%]
+tests/test_auth_local.py::test_sensitive_endpoint_permissions[POST-/api/crm/sync/{provider}/{lead_id}-/api/crm/sync/hubspot/1] PASSED [ 16%]
+tests/test_auth_local.py::test_sensitive_endpoint_permissions[GET-/api/crm/logs/{lead_id}-/api/crm/logs/1] PASSED [ 17%]
+tests/test_auth_local.py::test_sensitive_endpoint_permissions[POST-/api/crm/activities/{activity_id}/sync/{provider}-/api/crm/activities/1/sync/hubspot] PASSED [ 18%]
+tests/test_auth_local.py::test_sensitive_endpoint_permissions[POST-/api/crm/deal-stages/{lead_id}/sync/{provider}-/api/crm/deal-stages/1/sync/hubspot] PASSED [ 18%]
+tests/test_auth_local.py::test_explicit_admin_dependency[DELETE-/api/leads/{lead_id}-/api/leads/1] PASSED [ 19%]
+tests/test_auth_local.py::test_explicit_admin_dependency[POST-/api/crm/sync/{provider}/{lead_id}-/api/crm/sync/hubspot/1] PASSED [ 20%]
+tests/test_auth_local.py::test_explicit_admin_dependency[GET-/api/crm/logs/{lead_id}-/api/crm/logs/1] PASSED [ 21%]
+tests/test_auth_local.py::test_explicit_admin_dependency[POST-/api/crm/activities/{activity_id}/sync/{provider}-/api/crm/activities/1/sync/hubspot] PASSED [ 22%]
+tests/test_auth_local.py::test_explicit_admin_dependency[POST-/api/crm/deal-stages/{lead_id}/sync/{provider}-/api/crm/deal-stages/1/sync/hubspot] PASSED [ 22%]
+tests/test_auth_local.py::test_admin_and_sales_shared_lead_access PASSED [ 23%]
+tests/test_auth_local.py::test_browser_login_sets_http_only_cookie_and_authenticates PASSED [ 24%]
+tests/test_auth_local.py::test_browser_login_rejects_invalid_credentials PASSED [ 25%]
+tests/test_auth_local.py::test_browser_cookie_logout_invalidates_session PASSED [ 26%]
+tests/test_auth_local.py::test_invalid_bearer_does_not_fall_back_to_valid_cookie PASSED [ 27%]
+tests/test_google_auth.py::test_google_not_configured PASSED             [ 27%]
+tests/test_google_auth.py::test_google_start_redirect PASSED             [ 28%]
+tests/test_google_auth.py::test_callback_without_state PASSED            [ 29%]
+tests/test_google_auth.py::test_callback_wrong_state PASSED              [ 30%]
+tests/test_google_auth.py::test_invalid_handoff PASSED                   [ 31%]
+tests/test_google_auth.py::test_new_google_user_pending PASSED           [ 31%]
+tests/test_google_auth.py::test_invalid_google_identity[claims0] PASSED  [ 32%]
+tests/test_google_auth.py::test_invalid_google_identity[claims1] PASSED  [ 33%]
+tests/test_google_auth.py::test_invalid_google_identity[claims2] PASSED  [ 34%]
+tests/test_google_auth.py::test_invalid_google_identity[claims3] PASSED  [ 35%]
+tests/test_google_auth.py::test_pending_user_cannot_sign_in PASSED       [ 36%]
+tests/test_google_auth.py::test_approved_google_user_login PASSED        [ 36%]
+tests/test_google_auth.py::test_expired_google_handoff PASSED            [ 37%]
+tests/test_google_auth.py::test_revoked_google_handoff PASSED            [ 38%]
+tests/test_google_auth.py::test_google_callback_unicode_state PASSED     [ 39%]
+tests/test_google_auth.py::test_google_callback_state_replay PASSED      [ 40%]
+tests/test_google_auth.py::test_google_request_rate_limit[GET-start-302-20] PASSED [ 40%]
+tests/test_google_auth.py::test_google_request_rate_limit[GET-callback-303-30] PASSED [ 41%]
+tests/test_google_auth.py::test_google_request_rate_limit[POST-exchange-401-30] PASSED [ 42%]
+tests/test_google_auth.py::test_google_rate_limit_endpoint_isolation PASSED [ 43%]
+tests/test_google_auth.py::test_google_browser_session_lifecycle PASSED  [ 44%]
+tests/test_google_auth.py::test_google_browser_handoff_replay PASSED     [ 45%]
+tests/test_google_auth.py::test_google_browser_origin_rejected[headers0] PASSED [ 45%]
+tests/test_google_auth.py::test_google_browser_origin_rejected[headers1] PASSED [ 46%]
+tests/test_google_auth.py::test_google_browser_missing_handoff PASSED    [ 47%]
+tests/test_google_auth.py::test_google_browser_expired_handoff PASSED    [ 48%]
+tests/test_google_auth.py::test_google_browser_revoked_handoff PASSED    [ 49%]
+tests/test_google_auth.py::test_google_browser_shared_rate_limit PASSED  [ 50%]
+tests/test_access_management.py::test_anonymous_access_denied[GET-/api/access/requests] PASSED [ 50%]
+tests/test_access_management.py::test_anonymous_access_denied[POST-/api/access/requests/1/approve] PASSED [ 51%]
+tests/test_access_management.py::test_anonymous_access_denied[POST-/api/access/requests/1/reject] PASSED [ 52%]
+tests/test_access_management.py::test_anonymous_access_denied[POST-/api/access/requests/1/revoke] PASSED [ 53%]
+tests/test_access_management.py::test_sales_user_access_denied[GET-/api/access/requests] PASSED [ 54%]
+tests/test_access_management.py::test_sales_user_access_denied[POST-/api/access/requests/1/approve] PASSED [ 54%]
+tests/test_access_management.py::test_sales_user_access_denied[POST-/api/access/requests/1/reject] PASSED [ 55%]
+tests/test_access_management.py::test_sales_user_access_denied[POST-/api/access/requests/1/revoke] PASSED [ 56%]
+tests/test_access_management.py::test_admin_can_view_requests PASSED     [ 57%]
+tests/test_access_management.py::test_admin_can_approve PASSED           [ 58%]
+tests/test_access_management.py::test_admin_can_reject PASSED            [ 59%]
+tests/test_access_management.py::test_duplicate_approval_denied PASSED   [ 59%]
+tests/test_access_management.py::test_missing_request PASSED             [ 60%]
+tests/test_access_management.py::test_revoke_invalidates_session PASSED  [ 61%]
+tests/test_access_management.py::test_admin_can_reapprove PASSED         [ 62%]
+tests/test_conversation_security.py::test_transcript_is_untrusted_data PASSED [ 63%]
+tests/test_conversation_security.py::test_invalid_ai_response_uses_fallback[None] PASSED [ 63%]
+tests/test_conversation_security.py::test_invalid_ai_response_uses_fallback[content1] PASSED [ 64%]
+tests/test_conversation_security.py::test_invalid_ai_response_uses_fallback[123] PASSED [ 65%]
+tests/test_conversation_security.py::test_invalid_ai_response_uses_fallback[Invalid JSON] PASSED [ 66%]
+tests/test_conversation_security.py::test_invalid_ai_response_uses_fallback[{"summary": "Incomplete response"}] PASSED [ 67%]
+tests/test_frontend_api.py::test_default_timeouts[/health-25] PASSED     [ 68%]
+tests/test_frontend_api.py::test_default_timeouts[/api/leads-25] PASSED  [ 68%]
+tests/test_frontend_api.py::test_default_timeouts[/api/outreach/generate-120] PASSED [ 69%]
+tests/test_frontend_api.py::test_custom_timeouts[5] PASSED               [ 70%]
+tests/test_frontend_api.py::test_custom_timeouts[20] PASSED              [ 71%]
+tests/test_frontend_api.py::test_authentication_and_crm_headers PASSED   [ 72%]
+tests/test_frontend_api.py::test_invalid_paths[https://example.com] PASSED [ 72%]
+tests/test_frontend_api.py::test_invalid_paths[//example.com] PASSED     [ 73%]
+tests/test_frontend_api.py::test_invalid_paths[api/leads] PASSED         [ 74%]
+tests/test_frontend_api.py::test_raw_response_preserved PASSED           [ 75%]
+tests/test_frontend_api.py::test_successful_call PASSED                  [ 76%]
+tests/test_frontend_api.py::test_rate_limit_response PASSED              [ 77%]
+tests/test_frontend_api.py::test_backend_unavailable PASSED              [ 77%]
+tests/test_frontend_session_persistence.py::test_valid_session_restored[cookie] PASSED [ 78%]
+tests/test_frontend_session_persistence.py::test_valid_session_restored[session] PASSED [ 79%]
+tests/test_frontend_session_persistence.py::test_missing_session_requires_login PASSED [ 80%]
+tests/test_frontend_session_persistence.py::test_expired_cookie_requires_login PASSED [ 81%]
+tests/test_frontend_session_persistence.py::test_backend_failure_blocks_access PASSED [ 81%]
+tests/test_crm.py::test_salesforce_mapping PASSED                        [ 82%]
+tests/test_crm.py::test_hubspot_mapping PASSED                           [ 83%]
+tests/test_crm.py::test_unknown_provider PASSED                          [ 84%]
+tests/test_crm.py::test_salesforce_preview_uses_existing_lead PASSED     [ 85%]
+tests/test_crm.py::test_hubspot_preview PASSED                           [ 86%]
+tests/test_crm.py::test_missing_lead PASSED                              [ 86%]
+tests/test_crm.py::test_salesforce_requires_contact_name PASSED          [ 87%]
+tests/test_crm.py::test_hubspot_requires_email PASSED                    [ 88%]
+tests/test_crm.py::test_dry_run_no_network PASSED                        [ 89%]
+tests/test_crm.py::test_live_requires_confirmation PASSED                [ 90%]
+tests/test_crm.py::test_live_off_by_default PASSED                       [ 90%]
+tests/test_crm.py::test_live_rejects_missing_admin_key PASSED            [ 91%]
+tests/test_crm.py::test_live_hubspot_upsert_success_mocked PASSED        [ 92%]
+tests/test_crm.py::test_live_salesforce_create_success_mocked PASSED     [ 93%]
+tests/test_crm.py::test_provider_failure_returns_sanitized_error PASSED  [ 94%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[https://evil.example.com] PASSED [ 95%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[http://example.my.salesforce.com] PASSED [ 95%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[https://example.my.salesforce.com.evil.example.com] PASSED [ 96%]
+tests/test_crm.py::test_salesforce_rejects_untrusted_instance[https://example.my.salesforce.com/extra] PASSED [ 97%]
+tests/test_crm.py::test_http_transport_uses_bearer_without_real_network PASSED [ 98%]
+tests/test_crm_logging.py::test_dry_run_creates_audit_record PASSED      [ 99%]
+tests/test_crm_logging.py::test_audit_log_requires_admin_key PASSED      [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.16-final-0 _______________
+
+Name                                        Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------
+app/__init__.py                                 0      0      0      0   100%
+app/access_management.py                       58      4     10      2    91%   108-109, 152-153
+app/api/__init__.py                             0      0      0      0   100%
+app/api/hubspot_routes.py                     106     68     40      1    27%   19-20, 23-24, 27->exit, 31-37, 39-46, 53-71, 84-99, 107-114, 118-121, 125-127, 131-136, 140-143
+app/auth.py                                   127      5     24      5    93%   55, 91, 134, 173, 204
+app/auth_models.py                             42      0      0      0   100%
+app/auth_rate_limit.py                         69      3     10      1    92%   28-31
+app/auth_seed.py                               23     23      6      0     0%   2-25
+app/config.py                                  37      0      0      0   100%
+app/database.py                                27      3      4      2    84%   15->17, 18->25, 30, 37-38
+app/google_auth.py                            156     13     32      5    90%   63, 238-239, 260-261, 278-279, 286-287, 359-360, 378-379
+app/integrations/__init__.py                    0      0      0      0   100%
+app/integrations/hubspot/__init__.py            0      0      0      0   100%
+app/integrations/hubspot/client.py             65     50     16      0    19%   9-11, 17, 20-76, 79, 82-96, 99-109, 116, 123-152, 155-164
+app/integrations/hubspot/config.py             35      5      8      0    70%   35-39
+app/integrations/hubspot/mapper.py             21     16     16      0    14%   10-19, 22-27
+app/integrations/hubspot/models.py             64      3     10      4    91%   8->exit, 61->69, 64-66, 68->exit, 73->exit
+app/integrations/hubspot/oauth.py              52     35     24      4    28%   11->exit, 12->exit, 13->exit, 14->exit, 17-21, 24-26, 29-32, 35-48, 52-61
+app/integrations/hubspot/sync_service.py       78     65     38      0    11%   9-15, 19, 26-38, 42-64, 68-74, 78-91, 95-99, 103
+app/integrations/hubspot/webhooks.py           25     20      8      0    15%   8-22, 25-30
+app/main.py                                    45      4      0      0    91%   66, 76-98
+app/ml/__init__.py                              0      0      0      0   100%
+app/ml/evaluate.py                             14     10      4      0    22%   8-18
+app/ml/predict.py                              29     18      8      0    30%   14-16, 20-44
+app/ml/preprocessing.py                         6      1      0      0    83%   10
+app/ml/train.py                                46     46      6      0     0%   2-66
+app/models/__init__.py                          5      0      0      0   100%
+app/models/company_insight.py                  22      0      0      0   100%
+app/models/crm_sync_log.py                     15      0      0      0   100%
+app/models/lead.py                             27      0      0      0   100%
+app/models/lead_score.py                       23      0      0      0   100%
+app/models/outreach_campaign.py                20      0      0      0   100%
+app/models/sales_interaction.py                25      1      0      0    96%   9
+app/response_metrics.py                        38      4      6      0    91%   23-26
+app/routers/__init__.py                         0      0      0      0   100%
+app/routers/analytics.py                       47     11      6      1    74%   36, 78, 87-111
+app/routers/crm.py                             51      1     10      1    97%   55
+app/routers/intelligence.py                    17      6      2      0    58%   13, 18-22
+app/routers/leads.py                           33      6      4      0    73%   28-33
+app/routers/module5.py                        160    123     48      0    18%   22-24, 28-30, 34, 42-48, 52-73, 78-93, 98-101, 107-110, 116-123, 128-129, 136-174, 187, 194-219
+app/routers/outreach.py                        14      3      0      0    79%   13, 18-19
+app/routers/scoring.py                         21      7      2      0    61%   14, 19, 24-28
+app/schemas.py                                 41     41      0      0     0%   1-44
+app/schemas/__init__.py                         0      0      0      0   100%
+app/schemas/crm.py                             40      0      0      0   100%
+app/schemas/intelligence.py                    22      0      0      0   100%
+app/schemas/lead.py                            97      4      8      3    93%   39, 72, 77, 97
+app/schemas/module5.py                         42      0      0      0   100%
+app/schemas/outreach.py                        21      0      0      0   100%
+app/schemas/scoring.py                         25      0      0      0   100%
+app/services.py                                33     33     12      0     0%   1-76
+app/services/__init__.py                        0      0      0      0   100%
+app/services/conversation_service.py           38      2     10      3    90%   24->73, 61, 67
+app/services/crm_service.py                    79      9     36     11    83%   36->38, 38->40, 40->42, 47->49, 49->51, 51->53, 72-73, 75-77, 85, 103, 111, 152, 162
+app/services/intelligence_service.py           38     31     12      0    14%   23-36, 40-73, 77
+app/services/lead_service.py                  138     82     48      8    38%   27-32, 36, 38, 40, 49, 56, 61-63, 73, 78, 83-85, 97-171
+app/services/outreach_service.py               86     69     28      0    15%   32-87, 91-163, 167-176, 180
+app/services/recommendation_service.py         16     15     14      0     3%   5-42
+app/services/scoring_service.py                24     16      0      0    33%   10-24, 28-41, 45
+app/utils/__init__.py                           0      0      0      0   100%
+app/utils/duplicate_detection.py               15      1      8      1    91%   17
+app/utils/validation.py                        23     20     18      0     7%   9-28
+app/workers/__init__.py                         0      0      0      0   100%
+app/workers/lead_hubspot_bridge.py            180    180     82      0     0%   2-228
+app/workers/sync_worker.py                     50     35     10      0    25%   15, 20-42, 45-56
+frontend/components/__init__.py                 0      0      0      0   100%
+frontend/components/api.py                    107     65     24      1    39%   31-32, 36-37, 77-84, 96, 105-168, 172-211, 215-228
+frontend/components/browser_login.py            7      3      0      0    57%   9-201
+frontend/components/crm_state.py               15     15      8      0     0%   3-38
+frontend/components/google_signin.py           29     21     12      0    20%   14-25, 37-64, 68-127
+frontend/components/hubspot_live_panel.py     156    156     52      0     0%   2-197
+frontend/components/session_auth.py            72     54     12      0    26%   12-31, 47-180
+frontend/components/style.py                    6      2      0      0    67%   76, 79
+frontend/components/theme_switch.py             3      3      0      0     0%   2-6
+---------------------------------------------------------------------------------------
+TOTAL                                        3046   1411    736     53    48%
+Coverage HTML written to dir QA_Final_Validation/03_Security_Testing/final_htmlcov
+============================= 122 passed in 17.75s =============================

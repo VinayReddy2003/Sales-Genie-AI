@@ -1,0 +1,61 @@
+tone,goal,length,words,within_prompt_word_range,status
+Professional,Introduction,Short,56,True,PASS
+Professional,Introduction,Medium,128,True,PASS
+Professional,Introduction,Long,261,True,PASS
+Professional,Discovery call,Short,50,True,PASS
+Professional,Discovery call,Medium,122,True,PASS
+Professional,Discovery call,Long,255,True,PASS
+Professional,Follow-up,Short,49,False,PASS
+Professional,Follow-up,Medium,121,True,PASS
+Professional,Follow-up,Long,254,True,PASS
+Professional,Meeting request,Short,52,True,PASS
+Professional,Meeting request,Medium,124,True,PASS
+Professional,Meeting request,Long,257,True,PASS
+Professional,Re-engagement,Short,58,True,PASS
+Professional,Re-engagement,Medium,130,True,PASS
+Professional,Re-engagement,Long,263,True,PASS
+Friendly,Introduction,Short,63,True,PASS
+Friendly,Introduction,Medium,135,True,PASS
+Friendly,Introduction,Long,268,True,PASS
+Friendly,Discovery call,Short,57,True,PASS
+Friendly,Discovery call,Medium,129,True,PASS
+Friendly,Discovery call,Long,262,True,PASS
+Friendly,Follow-up,Short,56,True,PASS
+Friendly,Follow-up,Medium,128,True,PASS
+Friendly,Follow-up,Long,261,True,PASS
+Friendly,Meeting request,Short,59,True,PASS
+Friendly,Meeting request,Medium,131,True,PASS
+Friendly,Meeting request,Long,264,True,PASS
+Friendly,Re-engagement,Short,65,True,PASS
+Friendly,Re-engagement,Medium,137,True,PASS
+Friendly,Re-engagement,Long,270,True,PASS
+Concise,Introduction,Short,56,True,PASS
+Concise,Introduction,Medium,128,True,PASS
+Concise,Introduction,Long,261,True,PASS
+Concise,Discovery call,Short,50,True,PASS
+Concise,Discovery call,Medium,122,True,PASS
+Concise,Discovery call,Long,255,True,PASS
+Concise,Follow-up,Short,49,False,PASS
+Concise,Follow-up,Medium,121,True,PASS
+Concise,Follow-up,Long,254,True,PASS
+Concise,Meeting request,Short,52,True,PASS
+Concise,Meeting request,Medium,124,True,PASS
+Concise,Meeting request,Long,257,True,PASS
+Concise,Re-engagement,Short,58,True,PASS
+Concise,Re-engagement,Medium,130,True,PASS
+Concise,Re-engagement,Long,263,True,PASS
+Persuasive,Introduction,Short,70,True,PASS
+Persuasive,Introduction,Medium,142,True,PASS
+Persuasive,Introduction,Long,275,True,PASS
+Persuasive,Discovery call,Short,64,True,PASS
+Persuasive,Discovery call,Medium,136,True,PASS
+Persuasive,Discovery call,Long,269,True,PASS
+Persuasive,Follow-up,Short,63,True,PASS
+Persuasive,Follow-up,Medium,135,True,PASS
+Persuasive,Follow-up,Long,268,True,PASS
+Persuasive,Meeting request,Short,66,True,PASS
+Persuasive,Meeting request,Medium,138,True,PASS
+Persuasive,Meeting request,Long,271,True,PASS
+Persuasive,Re-engagement,Short,72,True,PASS
+Persuasive,Re-engagement,Medium,144,True,PASS
+Persuasive,Re-engagement,Long,277,True,PASS

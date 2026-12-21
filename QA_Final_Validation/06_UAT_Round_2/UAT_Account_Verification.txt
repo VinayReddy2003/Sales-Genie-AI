@@ -1,0 +1,6 @@
+  username  | role  | active 
+------------+-------+--------
+ qa06_user1 | sales | t
+ qa06_user2 | sales | t
+(2 rows)
+

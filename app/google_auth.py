@@ -7,7 +7,7 @@ import time
 from urllib.parse import urlencode, urlsplit
 
 import requests
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
@@ -16,7 +16,7 @@ from sqlalchemy import select, delete, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth import create_session, unauthorized
+from app.auth import create_session, unauthorized, set_session_cookie
 from app.auth_rate_limit import reserve_google_request
 from app.auth_models import (
     AuthUser,
@@ -328,10 +328,17 @@ def exchange(
     request: Request,
     db: Session = Depends(get_db),
 ):
+    return consume_google_handoff(body.handoff, request, db)
+
+
+def consume_google_handoff(token, request, db):
     configuration()
     reserve_google_request(db, request, "exchange")
 
-    token_hash = digest(body.handoff)
+    if not 32 <= len(token) <= 128:
+        raise unauthorized()
+
+    token_hash = digest(token)
     handoff = db.get(GoogleLoginHandoff, token_hash)
 
     if handoff is None:
@@ -372,3 +379,44 @@ def exchange(
         raise unauthorized()
 
     return create_session(db, user)
+
+
+@router.post("/exchange/browser")
+def browser_exchange(
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    settings = configuration()
+    frontend = urlsplit(settings.google_frontend_url)
+    allowed_origin = f"{frontend.scheme}://{frontend.netloc}"
+
+    if request.headers.get("origin") != allowed_origin:
+        raise HTTPException(403, "Invalid browser origin")
+
+    session = consume_google_handoff(
+        request.cookies.get(HANDOFF_COOKIE, ""),
+        request,
+        db,
+    )
+
+    set_session_cookie(
+        response,
+        session["access_token"],
+        request,
+    )
+
+    response.delete_cookie(
+        HANDOFF_COOKIE,
+        path="/",
+        httponly=True,
+        secure=secure_cookie(settings),
+        samesite="lax",
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "username": session["username"],
+        "role": session["role"],
+    }

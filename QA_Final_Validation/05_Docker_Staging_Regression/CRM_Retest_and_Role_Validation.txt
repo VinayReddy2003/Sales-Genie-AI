@@ -1,0 +1,35 @@
+PASS: Isolated QA configuration.
+===== ENVIRONMENT SAFETY =====
+
+===== ADMIN CRM RETEST =====
+PASS | admin login | HTTP 200
+PASS | admin identity and role | HTTP 200
+PASS | HubSpot missing email rejection | HTTP 422
+PASS | Add synthetic email | HTTP 200
+PASS | HubSpot preview | HTTP 200
+PASS | HubSpot dry-run synchronization | HTTP 200
+PASS | HubSpot confirmation guard | HTTP 400
+PASS | Administrator access management | HTTP 200
+PASS | admin logout | HTTP 200
+PASS | admin revoked session | HTTP 401
+
+===== SALES ROLE PERMISSIONS =====
+PASS | sales login | HTTP 200
+PASS | sales identity and role | HTTP 200
+PASS | Sales lead directory access | HTTP 200
+PASS | Sales analytics access | HTTP 200
+PASS | Sales blocked from admin access management | HTTP 403
+PASS | Sales blocked from administrator deletion | HTTP 403
+PASS | Sales blocked from salesforce sync | HTTP 403
+PASS | Sales blocked from hubspot sync | HTTP 403
+PASS | Sales blocked from CRM admin logs | HTTP 403
+PASS | sales logout | HTTP 200
+PASS | sales revoked session | HTTP 401
+
+===== EXTERNAL CRM SAFETY =====
+PASS | No successful external CRM writes recorded | Synced records=0
+
+===== FINAL RESULTS =====
+Passed: 22
+Failed: 0
+Total: 22

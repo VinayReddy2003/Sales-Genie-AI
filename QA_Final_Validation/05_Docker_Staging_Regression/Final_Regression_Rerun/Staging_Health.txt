@@ -1,0 +1,1 @@
+{"status":"ok","application":"SalesGenie AI","active_modules":5,"integrations":["crm"]}

@@ -1,0 +1,29 @@
+===== CONTAINER STATUS =====
+NAME                         IMAGE                      COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+salesgenie-qa05-backend-1    salesgenie-qa05-backend    "sh -c 'alembic upgr…"   backend    48 seconds ago   Up 42 seconds             127.0.0.1:8029->8000/tcp
+salesgenie-qa05-frontend-1   salesgenie-qa05-frontend   "python -m streamlit…"   frontend   48 seconds ago   Up 42 seconds             127.0.0.1:8530->8501/tcp
+salesgenie-qa05-postgres-1   postgres:16-alpine         "docker-entrypoint.s…"   postgres   48 seconds ago   Up 48 seconds (healthy)   5432/tcp
+===== BACKEND READINESS =====
+{"status":"ok","application":"SalesGenie AI","active_modules":5,"integrations":["crm"]}
+PASS: Docker backend healthy.
+===== FRONTEND HEALTH =====
+ok
+===== DATABASE PERSISTENCE =====
+     table_name     | count 
+--------------------+-------
+ leads              |   100
+ company_insights   |   104
+ lead_scores        |   105
+ outreach_campaigns |    65
+ crm_activities     |    50
+ sales_interactions |    40
+(6 rows)
+
+===== NORMAL APPLICATION HEALTH =====
+curl: (7) Failed to connect to localhost port 8000 after 1 ms: Couldn't connect to server
+Normal backend unavailable.
+
+curl: (7) Failed to connect to localhost port 8501 after 1 ms: Couldn't connect to server
+Normal frontend unavailable.
+
+===== VERIFICATION COMPLETE =====

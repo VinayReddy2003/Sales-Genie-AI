@@ -1,0 +1,54 @@
+PASS: Isolated QA configuration.
+PASS | Admin login | 
+PASS | Synthetic QA lead verification | HTTP 200
+
+===== CORRECTED ASSERTIONS =====
+PASS | Lead listing active_only=False | HTTP 200
+PASS | API/database count agreement | API=101, DB=101
+PASS | Lead listing active_only=True | HTTP 200
+PASS | API/database count agreement | API=93, DB=93
+PASS | Interactions required parameter | HTTP 200
+PASS | Missing interaction parameter rejected | HTTP 422
+
+===== LEAD INTELLIGENCE =====
+PASS | Generate company intelligence | HTTP 201
+PASS | Qualification score boundaries | 
+PASS | Intelligence summary generated | 
+PASS | Retrieve saved intelligence | HTTP 200
+
+===== MACHINE LEARNING SCORING =====
+PASS | Generate lead score | HTTP 201
+PASS | Lead score boundaries | Score=57.0
+PASS | Conversion probability boundaries | Probability=0.2055
+PASS | Recommendation generated | 
+Prediction mode: demo_ml
+Model version: demo-logreg-v1
+PASS | Retrieve saved score | HTTP 200
+
+===== AI OUTREACH =====
+PASS | Generate outreach draft | HTTP 201
+PASS | Outreach content generated | 
+PASS | Mock provider used | Provider=local-template
+PASS | Retrieve outreach history | HTTP 200
+
+===== CONVERSATION INTELLIGENCE =====
+PASS | Generate and save conversation summary | HTTP 200
+PASS | Conversation summary generated | 
+PASS | Conversation saved | 
+PASS | Local rule-based engine | Engine=rule_based
+PASS | Retrieve saved interactions | HTTP 200
+
+===== ANALYTICS =====
+PASS | Lead-level analytics | HTTP 200
+
+===== POSTGRESQL PERSISTENCE =====
+PASS | company_insights persisted | Records=1
+PASS | lead_scores persisted | Records=1
+PASS | outreach_campaigns persisted | Records=1
+PASS | sales_interactions persisted | Records=1
+PASS | Logout | HTTP 200
+
+===== FINAL RESULTS =====
+Passed: 32
+Failed: 0
+Total: 32

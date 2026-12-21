@@ -1,0 +1,37 @@
+PRO-01 - Kickoff and Daily Stand-up Plan
+
+Project: SalesGenie AI
+Team: Team-A
+Project Lead: Vasireddi Rani
+
+TEAM RESPONSIBILITIES
+
+Vasireddi Rani - Project Lead
+Banka Varun - Backend
+P. Vaishnavi - Frontend
+Jayanth - Database and DevOps
+Bandari Vinay Reddy - Quality Assurance
+
+KICKOFF AGENDA
+
+1. Confirm final milestone objectives.
+2. Review existing application gaps.
+3. Confirm individual task ownership.
+4. Establish dependencies between all five roles.
+5. Prioritize backlog and technical improvements.
+6. Agree on daily reporting and final evaluation criteria.
+
+DAILY STAND-UP
+
+Proposed duration: 15 minutes.
+
+Each member reports:
+- Completed tasks.
+- Planned tasks.
+- Current blockers.
+- Dependencies.
+- Supporting evidence.
+
+Meeting attendance: Pending confirmation.
+Owner approval: Pending confirmation.
+Daily stand-up time: To be agreed by the team.

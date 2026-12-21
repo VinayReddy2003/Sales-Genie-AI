@@ -1,0 +1,11 @@
+{
+  "iterations": 200,
+  "prediction_mode": "demo_ml",
+  "model_version": "demo-logreg-v1",
+  "cold_start_ms": 1241.3938,
+  "average_ms": 1.8505,
+  "median_ms": 1.8396,
+  "p95_ms": 1.9249,
+  "minimum_ms": 1.8082,
+  "maximum_ms": 2.0332
+}

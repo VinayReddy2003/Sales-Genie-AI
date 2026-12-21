@@ -1,0 +1,4 @@
+endpoint,requests_before,average_ms_before,median_ms_before,p95_ms_before,max_ms_before,requests_after,average_ms_after,median_ms_after,p95_ms_after,max_ms_after,improvement_percent,5ms_average_target
+Lead Intelligence,50,2.5303,2.4463,2.9099,3.7951,50,2.4262,2.3906,2.6824,3.4691,4.11,Achieved
+Lead Scoring,50,7.2956,7.1555,8.0332,8.4359,50,4.88,4.8684,5.1948,5.2729,33.11,Achieved
+Latest Score,50,4.3911,3.3189,3.6505,55.5147,50,1.6935,1.6382,2.0489,2.3614,61.43,Achieved

@@ -1,0 +1,13 @@
+ID,Backlog Item,Scope,Priority,Proposed Owner,Acceptance Criteria / Reason
+BL-01,Dashboard analytics and pagination,In scope,High,Varun / Vaishnavi / Jayanth,Verify complete analytics and paginated lead details.
+BL-02,Searchable CRM lead selection,In scope,High,Vaishnavi / Varun,Select the intended lead and verify saved records.
+BL-03,Password visibility icon,In scope,Medium,Vaishnavi / Vinay,Verify show/hide password functionality.
+BL-04,Windows and macOS setup,In scope,High,Jayanth / All,Validate fresh installation and application startup.
+BL-05,Backend security verification,In scope,High,Varun / Vinay,"Verify authentication, permissions and input validation."
+BL-06,Docker security and deployment,In scope,High,Jayanth / Vinay,Review container hardening and recovery evidence.
+BL-07,Final regression,In scope,High,Vinay,Run regression against the final integrated version.
+BL-08,Independent UAT,In scope,High,Rani / Vinay,Collect genuine feedback from independent participants.
+BL-09,Real-world ML retraining,Deferred,Future,Technical team,Requires reliable real-world labeled data.
+BL-10,Production cloud deployment,Deferred,Future,Jayanth,Requires approved infrastructure and security review.
+BL-11,Additional CRM integrations,Deferred,Future,Varun,Requires provider access and additional development.
+BL-12,Automatic AI email sending,Out of scope,Future,Technical team,Retain human review of generated outreach drafts.

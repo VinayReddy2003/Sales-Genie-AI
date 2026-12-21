@@ -1,0 +1,10 @@
+{
+  "total_cases": 24,
+  "passed": 24,
+  "failed": 0,
+  "lead_note_cases": 12,
+  "conversation_cases": 12,
+  "fallback_echo_observations": 0,
+  "real_provider_called": false,
+  "scope": "Prompt isolation and mocked provider validation"
+}

@@ -1,0 +1,17 @@
+QA-06 UAT Round 2 Feedback
+Testing method: One QA tester using two new test accounts.
+Ease of login: 5/5
+Dashboard usability: 5/5
+Lead management: 5/5
+AI/ML features: 5/5
+CRM usability: 5/5
+Overall experience: 5/5
+
+CRM lead selection should be improved to prevent incorrect
+record assignment.
+
+Additional observation:
+Detailed views show the first 100 of 103 leads.
+Database-wide analytics are shown separately.
+
+Independent participant acceptance remains pending.

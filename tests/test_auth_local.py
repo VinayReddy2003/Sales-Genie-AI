@@ -376,3 +376,76 @@ def test_admin_and_sales_shared_lead_access(auth_client):
     assert client.delete(
         f"/api/leads/{lead_id}", headers=admin
     ).status_code == 204
+
+def test_browser_login_sets_http_only_cookie_and_authenticates(auth_client):
+    client, password = auth_client
+
+    response = client.post(
+        '/api/auth/login/browser',
+        json={'username': 'admin', 'password': password},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {'username': 'admin', 'role': 'admin'}
+    assert 'access_token' not in response.json()
+
+    cookie = response.headers.get('set-cookie', '').lower()
+    assert 'salesgenie_session=' in cookie
+    assert 'httponly' in cookie
+    assert 'samesite=lax' in cookie
+
+    # TestClient retains the cookie, simulating a subsequent browser request.
+    profile = client.get('/api/auth/me')
+    assert profile.status_code == 200
+    assert profile.json()['username'] == 'admin'
+
+
+def test_browser_login_rejects_invalid_credentials(auth_client):
+    client, _ = auth_client
+
+    response = client.post(
+        '/api/auth/login/browser',
+        json={'username': 'admin', 'password': 'incorrect'},
+    )
+
+    assert response.status_code == 401
+    assert 'salesgenie_session' not in client.cookies
+
+
+def test_browser_cookie_logout_invalidates_session(auth_client):
+    client, password = auth_client
+
+    login_response = client.post(
+        '/api/auth/login/browser',
+        json={'username': 'admin', 'password': password},
+    )
+    assert login_response.status_code == 200
+    assert client.get('/api/auth/me').status_code == 200
+
+    logout_response = client.post('/api/auth/logout')
+    assert logout_response.status_code == 200
+
+    cleared_cookie = logout_response.headers.get('set-cookie', '').lower()
+    assert 'salesgenie_session=' in cleared_cookie
+    assert 'max-age=0' in cleared_cookie or 'expires=' in cleared_cookie
+
+    assert client.get('/api/auth/me').status_code == 401
+
+
+def test_invalid_bearer_does_not_fall_back_to_valid_cookie(auth_client):
+    client, password = auth_client
+
+    response = client.post(
+        '/api/auth/login/browser',
+        json={'username': 'admin', 'password': password},
+    )
+    assert response.status_code == 200
+
+    response = client.get(
+        '/api/auth/me',
+        headers={'Authorization': 'Bearer invalid'},
+    )
+    assert response.status_code == 401
+
+    # Cookie-only authentication should still work.
+    assert client.get('/api/auth/me').status_code == 200

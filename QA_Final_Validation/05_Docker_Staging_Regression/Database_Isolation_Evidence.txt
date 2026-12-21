@@ -1,0 +1,14 @@
+===== QA-05 DATABASE ISOLATION =====
+salesgenie-qa05_db_data /var/lib/postgresql/data
+
+Database host: postgres
+Database port: 5432
+Database name: salesgenie
+Live CRM sync: false
+LLM provider: mock
+===== EXACT RECORD COUNTS =====
+ users | sessions | leads 
+-------+----------+-------
+     0 |        0 |     0
+(1 row)
+

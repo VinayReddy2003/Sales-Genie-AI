@@ -1,0 +1,27 @@
+
+===== QA06_USER1 =====
+PASS | New user login | HTTP 200
+PASS | Identity and sales role | 
+PASS | /api/leads | HTTP 200
+PASS | /api/analytics/summary | HTTP 200
+PASS | /api/scoring/model/status | HTTP 200
+PASS | /api/crm/deal-stages | HTTP 200
+PASS | Administrator access restricted | HTTP 403
+PASS | Logout | 
+PASS | Session revoked | HTTP 401
+
+===== QA06_USER2 =====
+PASS | New user login | HTTP 200
+PASS | Identity and sales role | 
+PASS | /api/leads | HTTP 200
+PASS | /api/analytics/summary | HTTP 200
+PASS | /api/scoring/model/status | HTTP 200
+PASS | /api/crm/deal-stages | HTTP 200
+PASS | Administrator access restricted | HTTP 403
+PASS | Logout | 
+PASS | Session revoked | HTTP 401
+
+===== FINAL AUTHENTICATION RESULTS =====
+Passed: 18
+Failed: 0
+Total: 18

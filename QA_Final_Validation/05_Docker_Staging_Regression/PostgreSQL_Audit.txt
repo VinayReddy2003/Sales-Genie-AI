@@ -1,0 +1,54 @@
+===== POSTGRESQL TABLES =====
+                  List of relations
+ Schema |          Name          | Type  |   Owner    
+--------+------------------------+-------+------------
+ public | alembic_version        | table | salesgenie
+ public | auth_sessions          | table | salesgenie
+ public | auth_users             | table | salesgenie
+ public | company_insights       | table | salesgenie
+ public | crm_activities         | table | salesgenie
+ public | crm_sync_logs          | table | salesgenie
+ public | google_access_requests | table | salesgenie
+ public | google_login_handoffs  | table | salesgenie
+ public | google_oauth_states    | table | salesgenie
+ public | lead_scores            | table | salesgenie
+ public | leads                  | table | salesgenie
+ public | login_rate_limits      | table | salesgenie
+ public | outreach_campaigns     | table | salesgenie
+ public | sales_interactions     | table | salesgenie
+(14 rows)
+
+===== DATABASE TABLE RECORD COUNTS =====
+ schemaname |        relname         | n_live_tup 
+------------+------------------------+------------
+ public     | alembic_version        |          1
+ public     | auth_sessions          |          0
+ public     | auth_users             |          0
+ public     | company_insights       |          0
+ public     | crm_activities         |          0
+ public     | crm_sync_logs          |          0
+ public     | google_access_requests |          0
+ public     | google_login_handoffs  |          0
+ public     | google_oauth_states    |          0
+ public     | lead_scores            |          0
+ public     | leads                  |          0
+ public     | login_rate_limits      |          0
+ public     | outreach_campaigns     |          0
+ public     | sales_interactions     |          0
+(14 rows)
+
+===== DATABASE MIGRATION =====
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0008 (head)
+===== DATABASE MIGRATION HEADS =====
+0008 (head)
+===== DATABASE CONSTRAINTS =====
+ constraint_type | count 
+-----------------+-------
+ CHECK           |    89
+ FOREIGN KEY     |    10
+ PRIMARY KEY     |    14
+ UNIQUE          |     3
+(4 rows)
+

@@ -1,7 +1,8 @@
 import os
+import json
 import streamlit as st
 
-from frontend.components.api import call, ApiError
+from frontend.components.api import BROWSER_API_URL
 
 GOOGLE_AUTH_URL = os.getenv(
     "SALES_GOOGLE_AUTH_URL",
@@ -41,26 +42,7 @@ def handle_google_signin():
     del st.query_params["google_status"]
 
     if status == "approved":
-        handoff = st.context.cookies.get(
-            "salesgenie_google_handoff"
-        )
-
-        if not handoff:
-            st.error("Sign-in expired. Please try again.")
-            return
-
-        try:
-            result = call(
-                "POST",
-                "/api/auth/google/exchange",
-                json={"handoff": handoff},
-            )
-        except ApiError:
-            st.error("Google sign-in failed. Please try again.")
-            return
-
-        st.session_state["salesgenie_token"] = result["access_token"]
-        st.rerun()
+        render_google_browser_exchange()
 
     elif status == "pending":
         st.warning("Your access request is pending approval.")
@@ -80,3 +62,69 @@ def handle_google_signin():
 
     else:
         st.error("Google authentication failed. Please try again.")
+
+
+def render_google_browser_exchange():
+    endpoint = json.dumps(
+        BROWSER_API_URL + "/api/auth/google/exchange/browser"
+    ).replace("<", "\\u003c")
+
+    html = """
+    <div id="status" role="status"
+         style="font:14px system-ui;padding:8px;">
+        Completing Google sign-in...
+    </div>
+
+    <script>
+    (async () => {
+        const status = document.getElementById("status");
+
+        try {
+            const app = window.parent.document.querySelector(
+                '[data-testid="stApp"]'
+            );
+
+            if (app) {
+                const theme = window.parent.getComputedStyle(app);
+                document.body.style.background = theme.backgroundColor;
+                document.body.style.color = theme.color;
+            }
+
+            const endpoint = new URL(__ENDPOINT__);
+            const page = new URL(window.parent.location.href);
+
+            if (endpoint.hostname !== page.hostname ||
+                endpoint.protocol !== page.protocol ||
+                endpoint.username || endpoint.password ||
+                (endpoint.protocol !== "https:" &&
+                 !["localhost", "127.0.0.1"].includes(endpoint.hostname))) {
+                throw new Error("Configuration mismatch");
+            }
+
+            const response = await fetch(endpoint.href, {
+                method: "POST",
+                credentials: "include",
+                redirect: "error",
+                headers: {"Content-Type": "application/json"},
+                body: "{}"
+            });
+
+            if (response.ok) {
+                page.searchParams.delete("google_status");
+                window.parent.location.replace(page.href);
+            } else if (response.status === 429) {
+                status.textContent = "Too many attempts. Try again later.";
+            } else {
+                status.textContent = "Google sign-in failed. Please try again.";
+            }
+        } catch (_) {
+            status.textContent = "Unable to complete Google sign-in.";
+        }
+    })();
+    </script>
+    """
+
+    st.iframe(
+        html.replace("__ENDPOINT__", endpoint),
+        height=55,
+    )

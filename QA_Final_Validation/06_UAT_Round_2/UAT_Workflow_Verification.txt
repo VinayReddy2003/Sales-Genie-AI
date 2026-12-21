@@ -1,0 +1,12 @@
+BEGIN
+ lead_id |      company_name      | lead_status | engagement_score | intelligence | scores | outreach | conversations | activities 
+---------+------------------------+-------------+------------------+--------------+--------+----------+---------------+------------
+     104 | UAT Alpha Technologies | New         |               75 |            1 |      2 |        1 |             0 |          0
+     105 | UAT Beta Solutions     | Qualified   |               85 |            1 |      2 |        1 |             0 |          0
+(2 rows)
+
+COMMIT
+===== APPLICATION HEALTH =====
+{"status":"ok","application":"SalesGenie AI","active_modules":5,"integrations":["crm"]}
+ok
+===== UAT VERIFICATION COMPLETE =====

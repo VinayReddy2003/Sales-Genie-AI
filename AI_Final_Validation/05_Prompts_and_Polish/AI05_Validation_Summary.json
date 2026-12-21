@@ -1,0 +1,13 @@
+{
+  "outreach_cases": 60,
+  "outreach_passed": 60,
+  "scoring_cases": 8,
+  "scoring_passed": 8,
+  "total_cases": 68,
+  "total_passed": 68,
+  "total_failed": 0,
+  "local_word_range_matches": 58,
+  "real_provider_called": false,
+  "application_source_modified": false,
+  "model_retrained": false
+}

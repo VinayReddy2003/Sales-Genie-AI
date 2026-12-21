@@ -538,3 +538,186 @@ def test_google_rate_limit_endpoint_isolation(
         "/api/auth/google/exchange",
         json={"handoff": secrets.token_urlsafe(48)},
     ).status_code == 401
+
+
+
+BROWSER_EXCHANGE = "/api/auth/google/exchange/browser"
+BROWSER_ORIGIN = {"Origin": "http://localhost:8501"}
+
+
+def test_google_browser_session_lifecycle(
+    google_client, monkeypatch
+):
+    client, engine, _ = google_client
+    approve_google_user(client, engine, monkeypatch)
+    simulate_google_login(client, monkeypatch)
+
+    response = client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    )
+
+    assert response.status_code == 200
+    assert response.json()["role"] == "sales"
+    assert "access_token" not in response.json()
+
+    cookie = client.cookies.get("salesgenie_session")
+    assert cookie
+    assert not client.cookies.get(oauth.HANDOFF_COOKIE)
+
+    cookie_headers = response.headers.get_list("set-cookie")
+    session_header = next(
+        h for h in cookie_headers
+        if h.startswith("salesgenie_session=")
+    )
+
+    assert "httponly" in session_header.lower()
+    assert "samesite=lax" in session_header.lower()
+    assert "max-age=3600" in session_header.lower()
+
+    for _ in range(2):
+        profile = client.get("/api/auth/me")
+        assert profile.status_code == 200
+        assert profile.json()["role"] == "sales"
+
+    assert client.get("/api/access/requests").status_code == 403
+    assert client.post("/api/auth/logout").status_code == 200
+    assert client.get("/api/auth/me").status_code == 401
+
+    assert client.get(
+        "/api/auth/me",
+        headers={"Cookie": "salesgenie_session=" + cookie},
+    ).status_code == 401
+
+
+def test_google_browser_handoff_replay(
+    google_client, monkeypatch
+):
+    client, engine, _ = google_client
+    approve_google_user(client, engine, monkeypatch)
+    simulate_google_login(client, monkeypatch)
+
+    handoff = client.cookies.get(oauth.HANDOFF_COOKIE)
+    assert handoff
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    ).status_code == 200
+
+    assert client.post(
+        BROWSER_EXCHANGE,
+        headers={
+            **BROWSER_ORIGIN,
+            "Cookie": oauth.HANDOFF_COOKIE + "=" + handoff,
+        },
+    ).status_code == 401
+
+
+@pytest.mark.parametrize("headers", [
+    {"Origin": "https://untrusted.example"},
+    {},
+])
+def test_google_browser_origin_rejected(
+    google_client, monkeypatch, headers
+):
+    client, engine, _ = google_client
+    approve_google_user(client, engine, monkeypatch)
+    simulate_google_login(client, monkeypatch)
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=headers
+    ).status_code == 403
+
+    assert not client.cookies.get("salesgenie_session")
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    ).status_code == 200
+
+
+def test_google_browser_missing_handoff(google_client):
+    client, _, _ = google_client
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    ).status_code == 401
+
+
+def test_google_browser_expired_handoff(
+    google_client, monkeypatch
+):
+    client, engine, _ = google_client
+    approve_google_user(client, engine, monkeypatch)
+    simulate_google_login(client, monkeypatch)
+
+    handoff = client.cookies.get(oauth.HANDOFF_COOKIE)
+
+    with Session(engine) as db:
+        item = db.get(
+            GoogleLoginHandoff, oauth.digest(handoff)
+        )
+        item.expires_at = int(time.time()) - 1
+        db.commit()
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    ).status_code == 401
+
+    assert not client.cookies.get("salesgenie_session")
+
+
+def test_google_browser_revoked_handoff(
+    google_client, monkeypatch
+):
+    client, engine, _ = google_client
+
+    headers, request_id = approve_google_user(
+        client, engine, monkeypatch
+    )
+
+    simulate_google_login(client, monkeypatch)
+
+    assert client.post(
+        f"/api/access/requests/{request_id}/revoke",
+        headers=headers,
+    ).status_code == 200
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    ).status_code == 401
+
+    assert not client.cookies.get("salesgenie_session")
+
+
+def test_google_browser_shared_rate_limit(
+    google_client, monkeypatch
+):
+    from app import auth_rate_limit
+
+    client, _, _ = google_client
+
+    settings = SimpleNamespace(
+        google_start_limit=20,
+        google_callback_limit=30,
+        google_exchange_limit=2,
+        google_window_seconds=60,
+    )
+
+    monkeypatch.setattr(
+        auth_rate_limit, "get_settings", lambda: settings
+    )
+
+    assert client.post(
+        "/api/auth/google/exchange",
+        json={"handoff": secrets.token_urlsafe(48)},
+    ).status_code == 401
+
+    assert client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    ).status_code == 401
+
+    blocked = client.post(
+        BROWSER_EXCHANGE, headers=BROWSER_ORIGIN
+    )
+
+    assert blocked.status_code == 429
+    assert "Retry-After" in blocked.headers

@@ -1,0 +1,7 @@
+LLM request unavailable; local template used: ConnectError
+LLM request unavailable; local template used: ReadTimeout
+LLM request returned HTTP 429; local template used. Check API key, quota, model, and endpoint.
+LLM request returned HTTP 503; local template used. Check API key, quota, model, and endpoint.
+LLM request unavailable; local template used: JSONDecodeError
+ML prediction unavailable; heuristic fallback used: OSError
+ML prediction unavailable; heuristic fallback used: ValueError

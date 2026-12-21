@@ -1,0 +1,13 @@
+     table_name     | count 
+--------------------+-------
+ leads              |   100
+ company_insights   |   104
+ lead_scores        |   105
+ outreach_campaigns |    65
+ crm_activities     |    50
+ sales_interactions |    40
+ auth_users         |     0
+ auth_sessions      |     0
+ crm_sync_logs      |     0
+(9 rows)
+
